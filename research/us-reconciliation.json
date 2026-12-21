@@ -1,0 +1,364 @@
+{
+  "inputs": {
+    "AAPL": "310c77f3c4360aa9570951dc0b7ee72d53a2f93ee4223457b20105e272396160",
+    "AMD": "03759a8e271f23dd131fdb0eb58afd75857f589c0a7fb30778a3ea31e81db9f5",
+    "AMZN": "352cd42cdf60e8f7651180288f243e1993560985b794364f1037c627f33d56ba",
+    "COST": "2bb30a6c8033c0894e1572bcb49f51ddf08964b6c8641735fda7ee878f4b7d28",
+    "CSCO": "a2991dd935b1be2aab2df06e309b2b8275fc2f6a20b5bb9cb96ee13368e119ff",
+    "CVX": "da95bad54e46920e8c8e171b2bbfab91a01abc8b972b7f81f1106b6ed61bfee4",
+    "DIS": "42d0df65da4a9f0be1980df1e30b85e9d182c63c881b95e1280f3c5aff684501",
+    "DUK": "0edbef5a744745d2693ff2848f7d92e2a6c71c1e9244fdf782a7001142ac04ad",
+    "HD": "be5a1ffcc470c4787e8b61edd01e39c3f0c07f7eb24879003baacded90883e1e",
+    "IBM": "47bcc6db54be16a92fe3518733ef65f28bffc41b4be01fec69d19c10911db584",
+    "INTC": "a4869e2e1b272e253a51b6de449dec1a9319a22bbefb0910c469d246fab84ed1",
+    "JNJ": "fdab6f6d627f12575df8c475e59a5d5e068db192341624f07f1fd9b5109465ce",
+    "JPM": "d59a3c34afb00776a920e71605f28259d6d7de687b0a9f082df77371bf45129d",
+    "KO": "1296f861e7c5f418e1258fc3df36f6a8965da4a91c80f7af683b9067ad0c337a",
+    "MSFT": "658d1f0fdbf6afe20489ca61424d568069fdfcf218b47545cd9a824a22937ffd",
+    "NVDA": "b5c9053f9dd9d20afcfbef8dcb6c388e4d47c3a167636d0f48e0e8c72a72addb",
+    "ORCL": "840f03cf478dfaa89ceee1fefd2a6f14e202e4dc80a2c5fff2cd2d014499ef6f",
+    "PEP": "e6b3193027b6064631af8bb575a0331b6f45659be858aad125ba45e739ceed30",
+    "PG": "b2b62601cbe6eb9aa2fe5205bdf8f0e2dcc04de8bfc8a6ea779a98786eaf14c3",
+    "SPY": "e472702093a64ebd78b725d3709512b763f8604ad4831b9763340d389b436f3f",
+    "TSLA": "85f1a82092b6c8aa1bf183fc8bb8a270946c8d5f2554456205e3008b3e15048a",
+    "V": "7fb1aaba3a7855946ba66c0d7aaf660b2a528ce20e407a5c5d5e06f7d6a72f75",
+    "WM": "4fc01731bce94e09ee2a687a225aee7d44fa6f96d95f58e18206cd9210e2aaa6",
+    "WMT": "db1ba36d5f5ea2f4cd5546745bc4fbba7d56d8254df5e1fe250a06ae9f58f373",
+    "XOM": "771dbe1b05771e700b6f264961bd444392e8c0af030b46e014a9e2703b46af80"
+  },
+  "sessions": [
+    {
+      "day": "2022-10-03",
+      "sources": {
+        "CTS": {
+          "url": "https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/EQY_US_ALL_ADMIN_CTS_20221003.gz",
+          "sha256": "f61b7e65adb0bbc9e9470ea1708d0d1d86393c83597b5d5d0bb9b021b41b5500"
+        },
+        "UTP": {
+          "url": "https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/EQY_US_ALL_ADMIN_UTP_20221003.gz",
+          "sha256": "59ca26d2adf73f24b5dac1e87e456febf3bf9c8f3ce8ec7c42e5d6b700dc63e0"
+        }
+      },
+      "checks": {
+        "AAPL": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -2.8928
+        },
+        "AMD": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -6.9763
+        },
+        "AMZN": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -15.8226
+        },
+        "COST": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.1054
+        },
+        "CSCO": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -2.4587
+        },
+        "CVX": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 12.0977
+        },
+        "DIS": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -12.5192
+        },
+        "DUK": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.0001
+        },
+        "HD": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 0.0
+        },
+        "IBM": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -3.3275
+        },
+        "INTC": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -18.9538
+        },
+        "JNJ": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.0004
+        },
+        "JPM": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -8.041
+        },
+        "KO": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 9.7683
+        },
+        "MSFT": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -6.3676
+        },
+        "NVDA": {
+          "tape": "UTP",
+          "unit_factor": 10.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -8.0925
+        },
+        "ORCL": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 0.0003
+        },
+        "PEP": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 0.0003
+        },
+        "PG": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -18.825
+        },
+        "SPY": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -1.108
+        },
+        "TSLA": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 3.9308
+        },
+        "V": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.0002
+        },
+        "WM": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.0003
+        },
+        "WMT": {
+          "tape": "CTS",
+          "unit_factor": 3.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 0.0001
+        },
+        "XOM": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -14.4171
+        }
+      }
+    },
+    {
+      "day": "2022-10-04",
+      "sources": {
+        "CTS": {
+          "url": "https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/EQY_US_ALL_ADMIN_CTS_20221004.gz",
+          "sha256": "280a11ea637f67ed6298107fa72e5000feb0e67c3cc86c4553e58b4134fcdf74"
+        },
+        "UTP": {
+          "url": "https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/EQY_US_ALL_ADMIN_UTP_20221004.gz",
+          "sha256": "bbf874c921f9ed3212c2146722695f85f995f9d1df8a0ca632e5b98aeabc055a"
+        }
+      },
+      "checks": {
+        "AAPL": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 2.0689
+        },
+        "AMD": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 1.4645
+        },
+        "AMZN": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -4.1688
+        },
+        "COST": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.0003
+        },
+        "CSCO": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 13.2517
+        },
+        "CVX": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 36.3939
+        },
+        "DIS": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 15.2238
+        },
+        "DUK": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -3.124
+        },
+        "HD": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -13.5468
+        },
+        "IBM": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 0.0002
+        },
+        "INTC": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 10.949
+        },
+        "JNJ": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 0.0004
+        },
+        "JPM": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 16.3
+        },
+        "KO": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 14.0673
+        },
+        "MSFT": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 4.49
+        },
+        "NVDA": {
+          "tape": "UTP",
+          "unit_factor": 10.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -12.4081
+        },
+        "ORCL": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -31.2501
+        },
+        "PEP": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.0
+        },
+        "PG": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.3868
+        },
+        "SPY": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -1.3426
+        },
+        "TSLA": {
+          "tape": "UTP",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 0.599
+        },
+        "V": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 0.0002
+        },
+        "WM": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.0004
+        },
+        "WMT": {
+          "tape": "CTS",
+          "unit_factor": 3.0,
+          "inside_band": true,
+          "midpoint_gap_bps": -0.0002
+        },
+        "XOM": {
+          "tape": "CTS",
+          "unit_factor": 1.0,
+          "inside_band": true,
+          "midpoint_gap_bps": 22.5731
+        }
+      }
+    }
+  ],
+  "requested": 50,
+  "missing": 0,
+  "inside_band": 50
+}

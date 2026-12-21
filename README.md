@@ -42,7 +42,7 @@ To export ticker CSVs into the ignored `.data/exports/` directory, run the same 
 
 The local API and CSV exporter reuse checksum-verified history across restarts. They validate exchange sessions and report missing dates, zero volume and reviewed price corrections. Use `export --refresh AAPL` to update a pinned snapshot.
 
-The [50-symbol benchmark](research/history-engine.md#expanded-benchmark-and-independent-price-checks) covered 99,775 bars. An eight-worker read of the full universe took 38.3 ms at the median on a warm local database. The [NSE audit](research/nse-reconciliation.json) records 54 exchange comparisons, eight unresolved price-scale discrepancies, and a decision-time replay of the 2019 Nifty BeES split.
+The [50-symbol benchmark](research/history-engine.md#expanded-benchmark-and-independent-price-checks) covered 99,775 bars. An eight-worker read of the full universe took 38.3 ms at the median on a warm local database. The [NSE audit](research/nse-reconciliation.json) covers 154 instrument-days, including a decision-time replay of the Nifty BeES split. The [US audit](research/us-reconciliation.json) checks 50 opens against NYSE-hosted price bands. See the [evidence and limits](research/history-engine.md#exchange-reconciliation) for the ITC calibration and the scope of US verification.
 
 ## Research design
 

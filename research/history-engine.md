@@ -49,13 +49,32 @@ Full reads use one shared store, new connections and a thread pool per sweep. Th
 
 ### Exchange reconciliation
 
-The [independent audit](nse-reconciliation.json) records NSE archive URLs, SHA-256 digests and per-symbol outcomes. It compares Yahoo Open, High, Low and Close with official NSE EQ prices across all 25 NSE symbols on October 30 and 31, 2024, plus Nifty BeES on December 18, 19, 20 and 23, 2019. The pre-split December 18 exchange quote is divided by ten solely for comparison with Yahoo's split-adjusted series.
+The [NSE audit](nse-reconciliation.json) records the original comparisons and the results after unit checks. The sample includes all 25 NSE symbols on August 30, September 30 and October 28–31, 2024, plus four Nifty BeES observations in December 2019. Compare Yahoo Open, High, Low and Close against the official EQ rows. Require all four fields to agree within INR 0.01. The December 18, 2019 exchange quote is expressed in post-split units for comparison.
 
-- 44 of 54 instrument-days matched across all four fields within INR 0.01.
-- Ten differed in level but matched within two basis points after division by each source's close. This flags a possible unit difference without assuming a cause.
-- The two December 19–20 Nifty BeES discrepancies matched after the previously documented tenfold correction. The eight remaining observations cover BAJFINANCE, HDFCBANK, ITC and WIPRO on both October dates. Their original values remain flagged pending independent evidence of the correct basis.
+| Outcome | Instrument-days |
+| --- | ---: |
+| Matched on the comparison basis | 126 |
+| Matched after a notice-backed unit conversion | 20 |
+| Previously reviewed Nifty BeES corrections | 2 |
+| ITC calibration | 1 |
+| ITC matches on separate dates | 5 |
 
-This is a targeted NSE price audit. US records, volume, full-history accuracy and dividend completeness require separate evidence. Reconciliation leaves the source files intact.
+**The eight October 30–31 discrepancies.** Multiply the vendor OHLC by the factors below to check each field against the exchange archive. The archive is authoritative for the original daily prices. The factors describe the historical vendor snapshot. The audit stores both statuses and never rewrites the source series.
+
+| Instrument | Factor | Evidence |
+| --- | ---: | --- |
+| BAJFINANCE | 10 | [NSE split and bonus notice](https://nsearchives.nseindia.com/content/circulars/FAOP68462.pdf) |
+| HDFCBANK | 2 | [NSE bonus notice](https://nsearchives.nseindia.com/content/circulars/FAOP69840.pdf) |
+| WIPRO | 2 | [NSE bonus notice](https://nsearchives.nseindia.com/content/circulars/FAOP65352.pdf) |
+| ITC | 1.038512980955086 | Ratio of NSE close to Yahoo Close on August 30, 2024 |
+
+The single ITC factor reconciled every OHLC field on September 30 and October 28–31. This resolves the sampled price discrepancy empirically. The [ITC demerger notice](https://niftyindices.com/Press_Release/ind_prs30122024.pdf) documents the event but leaves Yahoo's exact adjustment method unverified. The extended sample also checks the [Reliance bonus adjustment](https://nsearchives.nseindia.com/content/circulars/FAOP64621.pdf) for the two dates before October 28. Post-development notices are audit metadata only. The research engine receives no new trading inputs from these conversions.
+
+### US opening-price checks
+
+The [US audit](us-reconciliation.json) compares all 25 US instruments on October 3 and 4, 2022 with [NYSE Daily TAQ administrative samples](https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/). Each file must have a matching session trailer. For each symbol, use the earliest positive A update between 09:30 inclusive and 10:00 exclusive, Eastern time. CTA updates can repeat. Verify distinct tape membership, and use subsequent splits within the development history to express Yahoo opens in contemporaneous units. The original benchmark hashes bind both reports to the same Yahoo inputs.
+
+All 50 observations fell within the published bands. The median absolute difference from the band midpoint was 3.23 basis points, the maximum was 36.39, and 34 observations were within ten basis points. The [Limit Up–Limit Down plan](https://www.luldplan.com/) allows multiple reference-price mechanisms. Band containment is a plausibility check. Exact US OHLC, volume, and complete historical coverage still require independent trade or daily-summary files. These checks provide no evidence of strategy profitability.
 
 ### Decision-time corporate actions
 
@@ -76,9 +95,10 @@ inputs = json.loads(Path("research/universe-benchmark.json").read_text())["input
 export_csv(list(inputs), Path(".data/scale"))
 ```
 
-Save the six original NSE ZIP files listed in the audit under `.data/nse/` using the linked filenames. Run the following commands.
+Save the ten original NSE ZIPs under `.data/nse/` and the four NYSE GZIPs under `.data/taq/` using the exact filenames and URLs in the reports. Verify the downloaded SHA-256 fingerprints before comparing results. Run the following commands.
 
 ```bash
 python -m quantedge_research.benchmark .data/scale --repetitions 20
-python -m quantedge_research.reconcile .data/scale .data/nse
+python -m quantedge_research.reconcile .data/scale .data/nse --expanded
+python -m quantedge_research.us_reconcile .data/scale .data/taq
 ```

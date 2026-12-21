@@ -1,7 +1,37 @@
 {
+  "reviewed_counts": {
+    "match": 126,
+    "reviewed_correction": 2,
+    "notice_verified": 20,
+    "calibration": 1,
+    "empirical_match": 5
+  },
+  "itc_calibration_factor": 1.038512980955086,
+  "basis_sources": {
+    "BAJFINANCE.NS": {
+      "effective": "2025-06-16",
+      "factor": 10,
+      "url": "https://nsearchives.nseindia.com/content/circulars/FAOP68462.pdf"
+    },
+    "HDFCBANK.NS": {
+      "effective": "2025-08-26",
+      "factor": 2,
+      "url": "https://nsearchives.nseindia.com/content/circulars/FAOP69840.pdf"
+    },
+    "WIPRO.NS": {
+      "effective": "2024-12-03",
+      "factor": 2,
+      "url": "https://nsearchives.nseindia.com/content/circulars/FAOP65352.pdf"
+    },
+    "RELIANCE.NS": {
+      "effective": "2024-10-28",
+      "factor": 2,
+      "url": "https://nsearchives.nseindia.com/content/circulars/FAOP64621.pdf"
+    }
+  },
   "counts": {
-    "match": 44,
-    "scale_difference": 10
+    "match": 126,
+    "scale_difference": 28
   },
   "inputs": {
     "ADANIPORTS.NS": "d8f1e7d05fa5c65821402e813f01eef9769b68ef238e98e6d59ef27c3325a042",
@@ -38,6 +68,9 @@
       "sha256": "169fbcbf5c8f3a2fce39dad3146fede175dcfcf5e7c5cfa2cc087c2fbeffad8a",
       "checks": {
         "NIFTYBEES.NS": "match"
+      },
+      "reviewed": {
+        "NIFTYBEES.NS": "match"
       }
     },
     {
@@ -49,6 +82,9 @@
       "sha256": "b8896d74a6d73ead05a4f0dc648a74d50124f1f6ee5e8310ba99d5a4ddcbf650",
       "checks": {
         "NIFTYBEES.NS": "scale_difference"
+      },
+      "reviewed": {
+        "NIFTYBEES.NS": "reviewed_correction"
       }
     },
     {
@@ -60,6 +96,9 @@
       "sha256": "054b752c92600c727dc7f44c6f8e0b24fe5910a25e1c566736282bd8ceacae9c",
       "checks": {
         "NIFTYBEES.NS": "scale_difference"
+      },
+      "reviewed": {
+        "NIFTYBEES.NS": "reviewed_correction"
       }
     },
     {
@@ -69,6 +108,249 @@
       "sha256": "9914c24d3667ec21962f182e2cc658ebb75f7930ec05b513ad5f6494af4c11ee",
       "checks": {
         "NIFTYBEES.NS": "match"
+      },
+      "reviewed": {
+        "NIFTYBEES.NS": "match"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [],
+      "day": "2024-08-30",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20240830_F_0000.csv.zip",
+      "sha256": "99f6af5496f4b6f4ba746b55e28e26635e91e88338f93a3c0bda43bfc1c16926",
+      "checks": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "scale_difference",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "scale_difference",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "scale_difference",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "scale_difference",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "scale_difference"
+      },
+      "reviewed": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "notice_verified",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "notice_verified",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "calibration",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "notice_verified",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "notice_verified"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [],
+      "day": "2024-09-30",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+      "sha256": "15f46efae1d939cdac21ea5597f0df1b5b9efff439ba0148ed91c7127e29f607",
+      "checks": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "scale_difference",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "scale_difference",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "scale_difference",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "scale_difference",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "scale_difference"
+      },
+      "reviewed": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "notice_verified",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "notice_verified",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "empirical_match",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "notice_verified",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "notice_verified"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [],
+      "day": "2024-10-28",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20241028_F_0000.csv.zip",
+      "sha256": "d7864c97d02bdbbcf25c7d33cdaa3bf1575808ebaa3d5b64a25b9cff05320c37",
+      "checks": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "scale_difference",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "scale_difference",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "scale_difference",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "match",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "scale_difference"
+      },
+      "reviewed": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "notice_verified",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "notice_verified",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "empirical_match",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "match",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "notice_verified"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [],
+      "day": "2024-10-29",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20241029_F_0000.csv.zip",
+      "sha256": "c3ad7971fc38c210c8dcbb26ee754b2ea894e1885d1db9ca07bdea9943e7ef7f",
+      "checks": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "scale_difference",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "scale_difference",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "scale_difference",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "match",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "scale_difference"
+      },
+      "reviewed": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "notice_verified",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "notice_verified",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "empirical_match",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "match",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "notice_verified"
       }
     },
     {
@@ -102,6 +384,33 @@
         "TCS.NS": "match",
         "TITAN.NS": "match",
         "WIPRO.NS": "scale_difference"
+      },
+      "reviewed": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "notice_verified",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "notice_verified",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "empirical_match",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "match",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "notice_verified"
       }
     },
     {
@@ -135,6 +444,33 @@
         "TCS.NS": "match",
         "TITAN.NS": "match",
         "WIPRO.NS": "scale_difference"
+      },
+      "reviewed": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "notice_verified",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "notice_verified",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "empirical_match",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "match",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "notice_verified"
       }
     }
   ],
