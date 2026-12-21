@@ -1,0 +1,690 @@
+{
+  "instrument_days": 50,
+  "counts": {
+    "rounding_consistent": 48,
+    "price_fields_matched": 200,
+    "ohlc_matched": 50,
+    "ohlcv_matched": 1,
+    "exact": 1,
+    "exception": 1
+  },
+  "reconciled_csv_sha256": "fcb27648516ca34d87a2cb56d3e9f0b18317be6d345b511629832ee6dd2a8ad3",
+  "delta_direction": "Yahoo minus FT/LSEG, split-adjusted",
+  "checks": {
+    "AAPL": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=36276",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 37,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 36,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "AMD": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=44307",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -32,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 21,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "AMZN": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=45294",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 46,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 36,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "COST": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=79756",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -32,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 30,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "CSCO": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=1607179",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 23,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 45,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "CVX": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=84090",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -34,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 8,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "DIS": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=89999",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -3,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -2,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "DUK": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=93645",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 0,
+          "volume_status": "exact"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 41,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "HD": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=145043",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 29,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 49,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "IBM": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=151846",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -29,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 45,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "INTC": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=167459",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 20,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 20,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "JNJ": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=174239",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 28,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -7,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "JPM": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=174614",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -37,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 14,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "KO": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=178782",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -20,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -31,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "MSFT": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=205778",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 43,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -16,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "NVDA": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=218647",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 10,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -470,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 10,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 330,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "ORCL": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=222854",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -5,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -7,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "PEP": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=227524",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 30,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 14,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "PG": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=228324",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 31,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 39,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "SPY": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=258981",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 21,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 25,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "TSLA": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=24812378",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -41,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -35,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "V": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=10808544",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -30,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 50,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "WM": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=286492",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -144,
+          "volume_status": "exception"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -25,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "WMT": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=286571",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 3,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": 105,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 3,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -82,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    },
+    "XOM": {
+      "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2022%2F10%2F03&endDate=2022%2F10%2F04&symbol=290043",
+      "sessions": {
+        "2022-10-03": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -32,
+          "volume_status": "rounding_consistent"
+        },
+        "2022-10-04": {
+          "split_factor": 1,
+          "price_delta_cents": {
+            "Open": 0,
+            "High": 0,
+            "Low": 0,
+            "Close": 0
+          },
+          "volume_delta_shares": -11,
+          "volume_status": "rounding_consistent"
+        }
+      }
+    }
+  }
+}

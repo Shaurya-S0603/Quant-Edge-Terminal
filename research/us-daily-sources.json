@@ -1,0 +1,127 @@
+{
+  "AAPL": {
+    "listing": "AAPL:NSQ",
+    "id": "36276",
+    "sha256": "7bd680d6b00fd5690ab5ce0208d5ae742b090fe412ebf04b45b783c65f14b74c"
+  },
+  "AMD": {
+    "listing": "AMD:NSQ",
+    "id": "44307",
+    "sha256": "18c2a3990d24d09c523733826333b9dade707825341766645030f2157d64c467"
+  },
+  "AMZN": {
+    "listing": "AMZN:NSQ",
+    "id": "45294",
+    "sha256": "2ba8dbb15b574667b2ca14c03f6fbe61df93c1a483dd3649b814aa492e2b7c54"
+  },
+  "COST": {
+    "listing": "COST:NSQ",
+    "id": "79756",
+    "sha256": "fc0db9610e5d749d5ed1e10b551f2ccbc0bc3c1b4510a1b655b641afcf9384dc"
+  },
+  "CSCO": {
+    "listing": "CSCO:NSQ",
+    "id": "1607179",
+    "sha256": "979519fb4dce1da748b744b8c03b2c9aa4717753c1eca180790e51081367c7ce"
+  },
+  "CVX": {
+    "listing": "CVX:NYQ",
+    "id": "84090",
+    "sha256": "d47b4512ca6d7214f7a1440db4199c7dd6f0b4a82eab00ff8d90097939736820"
+  },
+  "DIS": {
+    "listing": "DIS:NYQ",
+    "id": "89999",
+    "sha256": "acbe40c0c957415e202106dd47072c6131d9121d75e8edb91b87441c481a19d1"
+  },
+  "DUK": {
+    "listing": "DUK:NYQ",
+    "id": "93645",
+    "sha256": "b97e667da730acbe4662d12a2a51847f2f09d446c65e05855feb0eda9ff93ee9"
+  },
+  "HD": {
+    "listing": "HD:NYQ",
+    "id": "145043",
+    "sha256": "5f3cd9bbf7bf37cb9df0de13f68421d85dd427dfe394f7386be42dfddfa54207"
+  },
+  "IBM": {
+    "listing": "IBM:NYQ",
+    "id": "151846",
+    "sha256": "f27280a714a98e97349a2368f4a310b9e86c371e2c856e3674b10110dfef8bb5"
+  },
+  "INTC": {
+    "listing": "INTC:NSQ",
+    "id": "167459",
+    "sha256": "e0063d002f75f78e2f835ee868ac3beccbb989d582ccb6aa7ba87c8bf6a7f848"
+  },
+  "JNJ": {
+    "listing": "JNJ:NYQ",
+    "id": "174239",
+    "sha256": "9abab0777f282d864cb773b5fca54c6a6285d1f95b408269fc5cff01351f4887"
+  },
+  "JPM": {
+    "listing": "JPM:NYQ",
+    "id": "174614",
+    "sha256": "d7f5dc86fb49a49bb062a1c90ee1a50358761062057a52997d13b6c8b800e961"
+  },
+  "KO": {
+    "listing": "KO:NYQ",
+    "id": "178782",
+    "sha256": "5c75184833d90069d459d2bf68b4ec373e6a6ed69d5e6806e38845d44aa5fc6c"
+  },
+  "MSFT": {
+    "listing": "MSFT:NSQ",
+    "id": "205778",
+    "sha256": "1f43efa4cae8e86301ef514d21b073e885aa3ed7ad4d30216036054a5db2dfff"
+  },
+  "NVDA": {
+    "listing": "NVDA:NSQ",
+    "id": "218647",
+    "sha256": "041bdf3e89e18f9c2b2266a57f8672782ab9ef13c7992e4681d659e5d7de1344"
+  },
+  "ORCL": {
+    "listing": "ORCL:NYQ",
+    "id": "222854",
+    "sha256": "807777695ab7c4c6ac5dc2a55d991a8b03113d1b78031c3c24d90b2b3804aaa3"
+  },
+  "PEP": {
+    "listing": "PEP:NSQ",
+    "id": "227524",
+    "sha256": "d6cbaa38a05fec1adeb9e9ed9655d0107d1f983804beaae2ac1da63144200177"
+  },
+  "PG": {
+    "listing": "PG:NYQ",
+    "id": "228324",
+    "sha256": "0321163c52607194a0bd230349aac16f2c9ee17cb3e64db8595d48b51431c802"
+  },
+  "SPY": {
+    "listing": "SPY:PCQ:USD",
+    "id": "258981",
+    "sha256": "070a2fff8b3b2e6c0cda95c428d501148fe2190f40eb35f3f3228f96c0290861"
+  },
+  "TSLA": {
+    "listing": "TSLA:NSQ",
+    "id": "24812378",
+    "sha256": "a2b75f8ea96104a194a746a36a5745cbc6d474093b1127b33cc2053ceeba2352"
+  },
+  "V": {
+    "listing": "V:NYQ",
+    "id": "10808544",
+    "sha256": "27964733dcdc86a6ff8bf362bd65837d4d31238aefd510b1f6eff49c75a6458b"
+  },
+  "WM": {
+    "listing": "WM:NYQ",
+    "id": "286492",
+    "sha256": "a2cae07349090b99650f14ae0c029b8d487e4cce740ad65f95af373a9477c52d"
+  },
+  "WMT": {
+    "listing": "WMT:NSQ",
+    "id": "286571",
+    "sha256": "05f05f5045e6b8de387bb6a6a9d19eb79073609d6a02108b19ef0e01b1dfa6db"
+  },
+  "XOM": {
+    "listing": "XOM:NYQ",
+    "id": "290043",
+    "sha256": "b41961c4300d4a69e5dead4995e3d69f1c109b974b999ed1ade3bc10c6f90cdc"
+  }
+}

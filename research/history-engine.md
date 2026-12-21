@@ -74,7 +74,35 @@ The single ITC factor reconciled every OHLC field on September 30 and October 28
 
 The [US audit](us-reconciliation.json) compares all 25 US instruments on October 3 and 4, 2022 with [NYSE Daily TAQ administrative samples](https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/). Each file must have a matching session trailer. For each symbol, use the earliest positive A update between 09:30 inclusive and 10:00 exclusive, Eastern time. CTA updates can repeat. Verify distinct tape membership, and use subsequent splits within the development history to express Yahoo opens in contemporaneous units. The original benchmark hashes bind both reports to the same Yahoo inputs.
 
-All 50 observations fell within the published bands. The median absolute difference from the band midpoint was 3.23 basis points, the maximum was 36.39, and 34 observations were within ten basis points. The [Limit Up–Limit Down plan](https://www.luldplan.com/) allows multiple reference-price mechanisms. Band containment is a plausibility check. Exact US OHLC, volume, and complete historical coverage still require independent trade or daily-summary files. These checks provide no evidence of strategy profitability.
+All 50 observations fell within the published bands. The median absolute difference from the band midpoint was 3.23 basis points, the maximum was 36.39, and 34 observations were within ten basis points. The [Limit Up–Limit Down plan](https://www.luldplan.com/) allows multiple reference-price mechanisms. Band containment is a plausibility check. The daily reconciliation below tests the same observations at finer precision.
+
+### US daily price and volume reconciliation
+
+The [field-by-field report](us-daily-reconciliation.json) compares the original 25-symbol Yahoo snapshots on October 3 and 4, 2022 with [Financial Times historical data supplied by LSEG](https://markets.ft.com/data/equities/tearsheet/historical?s=AAPL:NSQ). The [source manifest](us-daily-sources.json) records listing codes, FT issue IDs and original response hashes. The report links the dated queries. Listing codes identify the FT instruments at retrieval time. The TAQ report identifies the historical tapes.
+
+| Check | Result |
+| --- | ---: |
+| Open, high, low and close at common cent precision | 200 of 200 fields |
+| Volume equal to the share | 1 of 50 observations |
+| Volume consistent with round-lot reporting, excluding exact matches | 48 of 50 |
+| Volume outside the rounding range | 1 of 50 |
+| All five fields equal at the tested precision | 1 of 50 |
+
+Use Yahoo Close for comparison. Adjusted Close includes distributions and would mix price bases. To suppress binary float noise, first restore the nominal cents using the TAQ study's split factors (10 for NVIDIA, 3 for Walmart, 1 otherwise), then convert back to split-adjusted units and round half up to LSEG's displayed cents. This cannot verify sub-cent precision after a split. For example, NVIDIA's October 3 low of 12.104999542236328 represents 121.05 before the split and rounds to 12.11 on the comparison basis.
+
+Volume deltas are Yahoo minus LSEG in split-adjusted shares. Classify a nonzero difference as rounding-consistent only when Yahoo is an exact multiple of 100 times the split factor and the difference is at most half that increment. This is a diagnostic hypothesis. It does not prove Yahoo's processing method. DUK on October 3 matched exactly. For WM on October 3, Yahoo reported 1,615,000 and LSEG reported 1,615,144. [StatMuse](https://www.statmuse.com/money/ask/wm-stock-price-in-october-2022) also shows 1,615,144. Its upstream source may overlap. The reason for Yahoo's 144-share shortfall remains unknown.
+
+The private export uses LSEG whole-share volume for all 50 rows, preserves the original Yahoo volume and comparison status, and keeps Yahoo price precision. The audit fails on missing dates, duplicates or changed fingerprints. It refuses to export a partial price match. This sample is a vendor cross-check. Full-history coverage and certification against consolidated exchange prints remain open. The export is separate from strategy inputs and model training.
+
+#### Reproduce the daily audit
+
+Use the original Yahoo snapshots with the hashes in the TAQ report, the locked environment, and curl. Later provider revisions can change the inputs. Keep the private snapshots outside Git.
+
+```bash
+python -m quantedge_research.us_daily .data/scale .data/ft --fetch --export
+```
+
+Omit `--fetch` for an offline rerun. Compare the printed report with the committed JSON and verify the hash of `.data/ft/reconciled-us.csv` against `reconciled_csv_sha256`. The two-day sample cannot establish data quality for the rest of the development window.
 
 ### Decision-time corporate actions
 
