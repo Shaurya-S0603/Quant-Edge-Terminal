@@ -61,3 +61,5 @@ The frozen study uses an approved 16-stock universe, two local ETFs, six walk-fo
 After installing the locked Python dependencies, run `python -m pytest` with the environment’s Python. With Node.js 22 or newer, run `node --test research/tests/test_symbol_replay.mjs`. Both checks are offline.
 
 The earlier Streamlit and Next.js/FastAPI implementations are available in [Git history](https://github.com/Shaurya-S0603/Quant-Edge-Terminal/commit/42ed37c8e8e5dc686d8a1d93856bb1dab449f58c) and the [release archive](https://github.com/Shaurya-S0603/Quant-Edge-Terminal/releases).
+
+[Consolidated US data acquisition](research/sip.md) covers private SIP downloads, offline verification and pending certification.
