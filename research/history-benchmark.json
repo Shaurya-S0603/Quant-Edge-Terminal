@@ -1,0 +1,42 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "repetitions": 25,
+  "inputs": {
+    "AAPL": {
+      "rows": 2013,
+      "sha256": "81c4bda4fe37bf731bd1f6db2e105204436e9a6c87134502ecfbfde24be1ccea"
+    },
+    "INFY.NS": {
+      "rows": 1978,
+      "sha256": "cd2d7372dcee4bbba166a5711098753edfbdee3fcdd817457b43c01a7ba3757c"
+    },
+    "MSFT": {
+      "rows": 2013,
+      "sha256": "485aee5d2e9e42035da1c9e1e163bd7c2bec9ed1af42bacb648f2f6ccfdd23fc"
+    },
+    "NIFTYBEES.NS": {
+      "rows": 1978,
+      "sha256": "1508c393783631ae051c8ff4a458b0ed05cc6cf8b258752c0858db023f2de47c"
+    }
+  },
+  "milliseconds": {
+    "rebuild": {
+      "median": 9.171,
+      "p95": 15.037
+    },
+    "ingest": {
+      "median": 33.871,
+      "p95": 44.705
+    },
+    "read": {
+      "median": 0.735,
+      "p95": 0.999
+    },
+    "memory": {
+      "median": 2.291,
+      "p95": 2.909
+    }
+  }
+}

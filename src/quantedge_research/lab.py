@@ -1,22 +1,17 @@
 """Serve Strategy Lab locally or export a Yahoo snapshot for the hosted tester."""
 
 from argparse import ArgumentParser
-from datetime import date
-from functools import lru_cache
+from tempfile import NamedTemporaryFile
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
-from threading import BoundedSemaphore
 from urllib.parse import parse_qs, urlsplit
 
 from .data import Instrument
-from .historical_strategy import adjusted_prices
-from .yahoo import fetch_provider_history
+from .history_store import HistoryStore
 
-START = date(2016, 11, 1)
-END_EXCLUSIVE = date(2024, 11, 1)
 SYMBOL_PATTERN = re.compile(r"[A-Z0-9][A-Z0-9-]{0,14}(?:\.NS)?")
 PROJECT = Path(__file__).resolve().parents[2]
 SITE = PROJECT / "research" / "site"
@@ -30,7 +25,7 @@ ASSETS = {
     "/symbol-replay.mjs": ("symbol-replay.mjs", "text/javascript"),
     "/report.json": ("report.json", "application/json"),
 }
-PROVIDER_SLOTS = BoundedSemaphore(2)
+STORE = HistoryStore(CACHE)
 
 
 def instrument_for(symbol: str) -> Instrument:
@@ -41,22 +36,8 @@ def instrument_for(symbol: str) -> Instrument:
     return Instrument(f"{market.lower()}:{ticker}", ticker, market, currency)
 
 
-@lru_cache(maxsize=32)
 def provider_rows(ticker: str) -> tuple[dict, ...]:
-    instrument = instrument_for(ticker)
-    if not PROVIDER_SLOTS.acquire(timeout=40):
-        raise TimeoutError("Yahoo history is busy. Retry in a moment.")
-    try:
-        frame = fetch_provider_history(instrument, START, END_EXCLUSIVE, CACHE)
-    finally:
-        PROVIDER_SLOTS.release()
-    prices, _ = adjusted_prices(
-        frame, START, END_EXCLUSIVE, ticker=ticker, reject_outliers=False,
-    )
-    return tuple(
-        {"day": day.isoformat(), "open": bar.open, "close": bar.close}
-        for day, bar in prices.items()
-    )
+    return tuple(json.loads(STORE.get(instrument_for(ticker)).response)["rows"])
 
 
 class LabHandler(BaseHTTPRequestHandler):
@@ -113,28 +94,29 @@ class LabHandler(BaseHTTPRequestHandler):
             self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
             return
         try:
-            rows = provider_rows(instrument.ticker)
+            snapshot = STORE.get(instrument)
         except Exception as error:
             self.log_error("Yahoo history for %s failed: %s", instrument.ticker, type(error).__name__)
             self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {
                 "error": f"Yahoo history is unavailable for {instrument.ticker}. Check the ticker or select a CSV.",
             })
             return
-        self.send_json(HTTPStatus.OK, {"symbol": instrument.ticker, "currency": instrument.currency, "rows": rows})
+        self.send_payload(HTTPStatus.OK, "application/json", snapshot.response)
 
 
-def export_csv(symbols: list[str], output: Path) -> None:
+def export_csv(symbols: list[str], output: Path, *, refresh: bool = False) -> None:
     instruments = tuple(dict.fromkeys(instrument_for(symbol) for symbol in symbols))
     output.mkdir(parents=True, exist_ok=True)
     for instrument in instruments:
         path = output / f"{instrument.ticker}.csv"
-        frame = fetch_provider_history(instrument, START, END_EXCLUSIVE, CACHE)
-        adjusted_prices(
-            frame, START, END_EXCLUSIVE, ticker=instrument.ticker, reject_outliers=False,
-        )
-        partial = path.with_suffix(".csv.tmp")
-        frame.to_csv(partial, index=False)
-        partial.replace(path)
+        snapshot = STORE.get(instrument, refresh=refresh)
+        with NamedTemporaryFile(dir=output, delete=False) as stream:
+            partial = Path(stream.name)
+            stream.write(snapshot.csv)
+        try:
+            partial.replace(path)
+        finally:
+            partial.unlink(missing_ok=True)
         print(path)
 
 
@@ -144,11 +126,12 @@ def main() -> None:
     server = actions.add_parser("serve", help="Run the lab and Yahoo adapter on localhost")
     server.add_argument("--port", type=int, default=8765)
     exporter = actions.add_parser("export", help="Save Yahoo histories as separate ticker CSVs")
+    exporter.add_argument("--refresh", action="store_true", help="Replace the local snapshot after validation")
     exporter.add_argument("symbols", nargs="+")
     exporter.add_argument("--output", type=Path, default=PROJECT / ".data" / "exports")
     args = parser.parse_args()
     if args.command == "export":
-        export_csv(args.symbols, args.output)
+        export_csv(args.symbols, args.output, refresh=args.refresh)
         return
     with ThreadingHTTPServer(("127.0.0.1", args.port), LabHandler) as httpd:
         print(f"QuantEdge Strategy Lab at http://127.0.0.1:{httpd.server_port}", flush=True)

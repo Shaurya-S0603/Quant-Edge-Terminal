@@ -38,6 +38,12 @@ Open [localhost:8765](http://127.0.0.1:8765). The app includes the frozen histor
 
 To export ticker CSVs into the ignored `.data/exports/` directory, run the same Python command with `export AAPL MSFT` in place of `serve`. Use Yahoo symbol syntax, including the `.NS` suffix for NSE and `BRK-B` for Berkshire Hathaway Class B.
 
+## Market data reliability
+
+The local API and CSV exporter reuse checksum-verified history across restarts. They validate exchange sessions and report missing dates, zero volume and reviewed price corrections. Use `export --refresh AAPL` to update a pinned snapshot.
+
+On four US and NSE histories totaling 7,982 bars, the median verified read took 0.735 ms per symbol. The previous in-memory response took 2.291 ms to serialize. The [benchmark and reliability guide](research/history-engine.md) covers initial write costs, test conditions, input fingerprints and reproduction.
+
 ## Research design
 
 | Path | Role |
