@@ -1,5 +1,7 @@
 # QuantEdge
 
+[Open in Google Colab](https://colab.research.google.com/github/Shaurya-S0603/Quant-Edge-Terminal/blob/main/QuantEdge.ipynb) · [Colab setup and Alpaca keys](COLAB.md) · [Download project ZIP](https://github.com/Shaurya-S0603/Quant-Edge-Terminal/archive/refs/heads/main.zip)
+
 Historical strategy backtesting and quantitative equity research for US and Indian NSE markets. Built by Shaurya Singhal.
 
 [Open the private Strategy Lab](https://quantedge-strategy-lab.skippingepoch8.chatgpt.site) · [Backtest methodology](research/yahoo-development-replay.md) · [Data and holdout protocol](research/README.md)
