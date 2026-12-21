@@ -1,0 +1,165 @@
+{
+  "counts": {
+    "match": 44,
+    "scale_difference": 10
+  },
+  "inputs": {
+    "ADANIPORTS.NS": "d8f1e7d05fa5c65821402e813f01eef9769b68ef238e98e6d59ef27c3325a042",
+    "ASIANPAINT.NS": "96fbf94edbf8c96278e517ce38afc0bfefbac56cb9252f89bbee6f922dafd364",
+    "AXISBANK.NS": "0b491f66dd4ef2d24c95ff4f02fb9508d2a5aff4260824bf95718f5b0b8ba27f",
+    "BAJFINANCE.NS": "f715bae9f6b0fb894e77a8af068d370c9be64b11127e91824eec9f8ebbc73c78",
+    "CIPLA.NS": "446bdbdeff2a48ababe2ff802000e8228e6ea8486393a794fb74a1fecdd727fb",
+    "HCLTECH.NS": "edf0372efeb913b6362489846827f4bfdfb3836ef9eab910494dbaad2eacd493",
+    "HDFCBANK.NS": "63900abb65b7229ffaf45cbe1315632fdd4f437d3dcc3c5990ae6b07bea7b0ff",
+    "HINDALCO.NS": "98d414c0afe48811b0c8031e5ff6316a196d1fadac2b70280f9a154af368f62d",
+    "HINDUNILVR.NS": "a6c175391e9ff2cde0f96d1d3215e84475598d55c498a09be35b178262b53115",
+    "ICICIBANK.NS": "f8f075a602232eb9e4c46811b2c0272a0b9cc2a8bec7ac0fc38d749cea19921b",
+    "INFY.NS": "544e0a8d69f3924b5309d8b62ceec81ea771d771e4ab679705604d5975d43682",
+    "ITC.NS": "b1059cbf5a8486ca0fbd640037f0b50c5a27aae5babaa943f29100e910d97144",
+    "LT.NS": "3effc6e469ba666de71ef3fb039b3c18f8d94c66bb36a662515d577722f794cc",
+    "MARUTI.NS": "b15de38456423cb2b6272b93388dd2785fd5c9c6a117c9777002ed999cd7ece1",
+    "NIFTYBEES.NS": "1508c393783631ae051c8ff4a458b0ed05cc6cf8b258752c0858db023f2de47c",
+    "NTPC.NS": "e3012facc72228c6a0f5ee050af7d3a865ae881b7074a4af64b70b0d13cd975a",
+    "ONGC.NS": "5dd741961e0b02323d7883ce4611506a9b5e31a2b12eabc0f2e9052afbd7b581",
+    "POWERGRID.NS": "51325899048d0517db151f44d36ccad50791de1fb97631663f280e4837ae4be3",
+    "RELIANCE.NS": "fb6d3aabe926a155b5c273faf92ba6f8a525927331cf3c6c1c21b385a988ce72",
+    "SBIN.NS": "b6322371c34ad9205cb746db8792600b6ade9f78edb4b8f4d8377bc44e28eec7",
+    "SUNPHARMA.NS": "7b579e86261fea285d0137f977168aa6e1c463a2f5ed011bf86a0f392974d415",
+    "TATASTEEL.NS": "81b5c9b0aa4b0ab94cf66711ba38166f0166db4120cc01ff0c58f6d101c9b3a7",
+    "TCS.NS": "80f2e565cc101e7cced34d74a499214587c1285f5ead1955ff6530bf9c90c7c6",
+    "TITAN.NS": "2dafc2a377930ba4e6a22dfb6d0964e7df3568a84046c1b1be5164542d32d50e",
+    "WIPRO.NS": "fe06d8fe3c52eb103d894475da51acf7cab49d8f47af6075b48dc71b060e3549"
+  },
+  "archives": [
+    {
+      "resolved_by_reviewed_correction": [],
+      "day": "2019-12-18",
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2019/DEC/cm18DEC2019bhav.csv.zip",
+      "sha256": "169fbcbf5c8f3a2fce39dad3146fede175dcfcf5e7c5cfa2cc087c2fbeffad8a",
+      "checks": {
+        "NIFTYBEES.NS": "match"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [
+        "NIFTYBEES.NS"
+      ],
+      "day": "2019-12-19",
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2019/DEC/cm19DEC2019bhav.csv.zip",
+      "sha256": "b8896d74a6d73ead05a4f0dc648a74d50124f1f6ee5e8310ba99d5a4ddcbf650",
+      "checks": {
+        "NIFTYBEES.NS": "scale_difference"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [
+        "NIFTYBEES.NS"
+      ],
+      "day": "2019-12-20",
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2019/DEC/cm20DEC2019bhav.csv.zip",
+      "sha256": "054b752c92600c727dc7f44c6f8e0b24fe5910a25e1c566736282bd8ceacae9c",
+      "checks": {
+        "NIFTYBEES.NS": "scale_difference"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [],
+      "day": "2019-12-23",
+      "url": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2019/DEC/cm23DEC2019bhav.csv.zip",
+      "sha256": "9914c24d3667ec21962f182e2cc658ebb75f7930ec05b513ad5f6494af4c11ee",
+      "checks": {
+        "NIFTYBEES.NS": "match"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [],
+      "day": "2024-10-30",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20241030_F_0000.csv.zip",
+      "sha256": "f77cb6942f893fdc2c7e91f071388106beeec278796da7829a9ab50422ff25ac",
+      "checks": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "scale_difference",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "scale_difference",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "scale_difference",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "match",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "scale_difference"
+      }
+    },
+    {
+      "resolved_by_reviewed_correction": [],
+      "day": "2024-10-31",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20241031_F_0000.csv.zip",
+      "sha256": "5572961ed0c4d71249d91153cf4acac0d452eecc4950d18fee72ddb8fa5101dd",
+      "checks": {
+        "ADANIPORTS.NS": "match",
+        "ASIANPAINT.NS": "match",
+        "AXISBANK.NS": "match",
+        "BAJFINANCE.NS": "scale_difference",
+        "CIPLA.NS": "match",
+        "HCLTECH.NS": "match",
+        "HDFCBANK.NS": "scale_difference",
+        "HINDALCO.NS": "match",
+        "HINDUNILVR.NS": "match",
+        "ICICIBANK.NS": "match",
+        "INFY.NS": "match",
+        "ITC.NS": "scale_difference",
+        "LT.NS": "match",
+        "MARUTI.NS": "match",
+        "NIFTYBEES.NS": "match",
+        "NTPC.NS": "match",
+        "ONGC.NS": "match",
+        "POWERGRID.NS": "match",
+        "RELIANCE.NS": "match",
+        "SBIN.NS": "match",
+        "SUNPHARMA.NS": "match",
+        "TATASTEEL.NS": "match",
+        "TCS.NS": "match",
+        "TITAN.NS": "match",
+        "WIPRO.NS": "scale_difference"
+      }
+    }
+  ],
+  "split_replay": [
+    {
+      "decision": "2019-12-18T10:30:00+00:00",
+      "ratio": 1.0,
+      "index": 1.0
+    },
+    {
+      "decision": "2019-12-19T10:30:00+00:00",
+      "ratio": 10.0,
+      "index": 1.0073189224318009
+    },
+    {
+      "decision": "2019-12-20T10:30:00+00:00",
+      "ratio": 1.0,
+      "index": 1.0084020610580717
+    },
+    {
+      "decision": "2019-12-23T10:30:00+00:00",
+      "ratio": 1.0,
+      "index": 1.005230012223993
+    }
+  ],
+  "notice": "https://archives.nseindia.com/content/circulars/CML42873.pdf",
+  "assumed_available_at": "2019-12-12T00:00:00+00:00"
+}

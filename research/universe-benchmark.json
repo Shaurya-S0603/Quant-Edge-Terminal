@@ -1,0 +1,239 @@
+{
+  "universe_size": 50,
+  "bars": 99775,
+  "database_bytes": 18300928,
+  "full_read_ms_by_threads": {
+    "1": {
+      "median": 59.658,
+      "p95": 88.815
+    },
+    "8": {
+      "median": 38.269,
+      "p95": 54.197
+    }
+  },
+  "python": "3.12.14",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "repetitions": 20,
+  "inputs": {
+    "AAPL": {
+      "rows": 2013,
+      "sha256": "310c77f3c4360aa9570951dc0b7ee72d53a2f93ee4223457b20105e272396160"
+    },
+    "ADANIPORTS.NS": {
+      "rows": 1978,
+      "sha256": "d8f1e7d05fa5c65821402e813f01eef9769b68ef238e98e6d59ef27c3325a042"
+    },
+    "AMD": {
+      "rows": 2013,
+      "sha256": "03759a8e271f23dd131fdb0eb58afd75857f589c0a7fb30778a3ea31e81db9f5"
+    },
+    "AMZN": {
+      "rows": 2013,
+      "sha256": "352cd42cdf60e8f7651180288f243e1993560985b794364f1037c627f33d56ba"
+    },
+    "ASIANPAINT.NS": {
+      "rows": 1978,
+      "sha256": "96fbf94edbf8c96278e517ce38afc0bfefbac56cb9252f89bbee6f922dafd364"
+    },
+    "AXISBANK.NS": {
+      "rows": 1978,
+      "sha256": "0b491f66dd4ef2d24c95ff4f02fb9508d2a5aff4260824bf95718f5b0b8ba27f"
+    },
+    "BAJFINANCE.NS": {
+      "rows": 1978,
+      "sha256": "f715bae9f6b0fb894e77a8af068d370c9be64b11127e91824eec9f8ebbc73c78"
+    },
+    "CIPLA.NS": {
+      "rows": 1978,
+      "sha256": "446bdbdeff2a48ababe2ff802000e8228e6ea8486393a794fb74a1fecdd727fb"
+    },
+    "COST": {
+      "rows": 2013,
+      "sha256": "2bb30a6c8033c0894e1572bcb49f51ddf08964b6c8641735fda7ee878f4b7d28"
+    },
+    "CSCO": {
+      "rows": 2013,
+      "sha256": "a2991dd935b1be2aab2df06e309b2b8275fc2f6a20b5bb9cb96ee13368e119ff"
+    },
+    "CVX": {
+      "rows": 2013,
+      "sha256": "da95bad54e46920e8c8e171b2bbfab91a01abc8b972b7f81f1106b6ed61bfee4"
+    },
+    "DIS": {
+      "rows": 2013,
+      "sha256": "42d0df65da4a9f0be1980df1e30b85e9d182c63c881b95e1280f3c5aff684501"
+    },
+    "DUK": {
+      "rows": 2013,
+      "sha256": "0edbef5a744745d2693ff2848f7d92e2a6c71c1e9244fdf782a7001142ac04ad"
+    },
+    "HCLTECH.NS": {
+      "rows": 1978,
+      "sha256": "edf0372efeb913b6362489846827f4bfdfb3836ef9eab910494dbaad2eacd493"
+    },
+    "HD": {
+      "rows": 2013,
+      "sha256": "be5a1ffcc470c4787e8b61edd01e39c3f0c07f7eb24879003baacded90883e1e"
+    },
+    "HDFCBANK.NS": {
+      "rows": 1978,
+      "sha256": "63900abb65b7229ffaf45cbe1315632fdd4f437d3dcc3c5990ae6b07bea7b0ff"
+    },
+    "HINDALCO.NS": {
+      "rows": 1978,
+      "sha256": "98d414c0afe48811b0c8031e5ff6316a196d1fadac2b70280f9a154af368f62d"
+    },
+    "HINDUNILVR.NS": {
+      "rows": 1978,
+      "sha256": "a6c175391e9ff2cde0f96d1d3215e84475598d55c498a09be35b178262b53115"
+    },
+    "IBM": {
+      "rows": 2013,
+      "sha256": "47bcc6db54be16a92fe3518733ef65f28bffc41b4be01fec69d19c10911db584"
+    },
+    "ICICIBANK.NS": {
+      "rows": 1978,
+      "sha256": "f8f075a602232eb9e4c46811b2c0272a0b9cc2a8bec7ac0fc38d749cea19921b"
+    },
+    "INFY.NS": {
+      "rows": 1978,
+      "sha256": "544e0a8d69f3924b5309d8b62ceec81ea771d771e4ab679705604d5975d43682"
+    },
+    "INTC": {
+      "rows": 2013,
+      "sha256": "a4869e2e1b272e253a51b6de449dec1a9319a22bbefb0910c469d246fab84ed1"
+    },
+    "ITC.NS": {
+      "rows": 1978,
+      "sha256": "b1059cbf5a8486ca0fbd640037f0b50c5a27aae5babaa943f29100e910d97144"
+    },
+    "JNJ": {
+      "rows": 2013,
+      "sha256": "fdab6f6d627f12575df8c475e59a5d5e068db192341624f07f1fd9b5109465ce"
+    },
+    "JPM": {
+      "rows": 2013,
+      "sha256": "d59a3c34afb00776a920e71605f28259d6d7de687b0a9f082df77371bf45129d"
+    },
+    "KO": {
+      "rows": 2013,
+      "sha256": "1296f861e7c5f418e1258fc3df36f6a8965da4a91c80f7af683b9067ad0c337a"
+    },
+    "LT.NS": {
+      "rows": 1978,
+      "sha256": "3effc6e469ba666de71ef3fb039b3c18f8d94c66bb36a662515d577722f794cc"
+    },
+    "MARUTI.NS": {
+      "rows": 1978,
+      "sha256": "b15de38456423cb2b6272b93388dd2785fd5c9c6a117c9777002ed999cd7ece1"
+    },
+    "MSFT": {
+      "rows": 2013,
+      "sha256": "658d1f0fdbf6afe20489ca61424d568069fdfcf218b47545cd9a824a22937ffd"
+    },
+    "NIFTYBEES.NS": {
+      "rows": 1978,
+      "sha256": "1508c393783631ae051c8ff4a458b0ed05cc6cf8b258752c0858db023f2de47c"
+    },
+    "NTPC.NS": {
+      "rows": 1978,
+      "sha256": "e3012facc72228c6a0f5ee050af7d3a865ae881b7074a4af64b70b0d13cd975a"
+    },
+    "NVDA": {
+      "rows": 2013,
+      "sha256": "b5c9053f9dd9d20afcfbef8dcb6c388e4d47c3a167636d0f48e0e8c72a72addb"
+    },
+    "ONGC.NS": {
+      "rows": 1978,
+      "sha256": "5dd741961e0b02323d7883ce4611506a9b5e31a2b12eabc0f2e9052afbd7b581"
+    },
+    "ORCL": {
+      "rows": 2013,
+      "sha256": "840f03cf478dfaa89ceee1fefd2a6f14e202e4dc80a2c5fff2cd2d014499ef6f"
+    },
+    "PEP": {
+      "rows": 2013,
+      "sha256": "e6b3193027b6064631af8bb575a0331b6f45659be858aad125ba45e739ceed30"
+    },
+    "PG": {
+      "rows": 2013,
+      "sha256": "b2b62601cbe6eb9aa2fe5205bdf8f0e2dcc04de8bfc8a6ea779a98786eaf14c3"
+    },
+    "POWERGRID.NS": {
+      "rows": 1978,
+      "sha256": "51325899048d0517db151f44d36ccad50791de1fb97631663f280e4837ae4be3"
+    },
+    "RELIANCE.NS": {
+      "rows": 1978,
+      "sha256": "fb6d3aabe926a155b5c273faf92ba6f8a525927331cf3c6c1c21b385a988ce72"
+    },
+    "SBIN.NS": {
+      "rows": 1978,
+      "sha256": "b6322371c34ad9205cb746db8792600b6ade9f78edb4b8f4d8377bc44e28eec7"
+    },
+    "SPY": {
+      "rows": 2013,
+      "sha256": "e472702093a64ebd78b725d3709512b763f8604ad4831b9763340d389b436f3f"
+    },
+    "SUNPHARMA.NS": {
+      "rows": 1978,
+      "sha256": "7b579e86261fea285d0137f977168aa6e1c463a2f5ed011bf86a0f392974d415"
+    },
+    "TATASTEEL.NS": {
+      "rows": 1978,
+      "sha256": "81b5c9b0aa4b0ab94cf66711ba38166f0166db4120cc01ff0c58f6d101c9b3a7"
+    },
+    "TCS.NS": {
+      "rows": 1978,
+      "sha256": "80f2e565cc101e7cced34d74a499214587c1285f5ead1955ff6530bf9c90c7c6"
+    },
+    "TITAN.NS": {
+      "rows": 1978,
+      "sha256": "2dafc2a377930ba4e6a22dfb6d0964e7df3568a84046c1b1be5164542d32d50e"
+    },
+    "TSLA": {
+      "rows": 2013,
+      "sha256": "85f1a82092b6c8aa1bf183fc8bb8a270946c8d5f2554456205e3008b3e15048a"
+    },
+    "V": {
+      "rows": 2013,
+      "sha256": "7fb1aaba3a7855946ba66c0d7aaf660b2a528ce20e407a5c5d5e06f7d6a72f75"
+    },
+    "WIPRO.NS": {
+      "rows": 1978,
+      "sha256": "fe06d8fe3c52eb103d894475da51acf7cab49d8f47af6075b48dc71b060e3549"
+    },
+    "WM": {
+      "rows": 2013,
+      "sha256": "4fc01731bce94e09ee2a687a225aee7d44fa6f96d95f58e18206cd9210e2aaa6"
+    },
+    "WMT": {
+      "rows": 2013,
+      "sha256": "db1ba36d5f5ea2f4cd5546745bc4fbba7d56d8254df5e1fe250a06ae9f58f373"
+    },
+    "XOM": {
+      "rows": 2013,
+      "sha256": "771dbe1b05771e700b6f264961bd444392e8c0af030b46e014a9e2703b46af80"
+    }
+  },
+  "milliseconds": {
+    "rebuild": {
+      "median": 8.933,
+      "p95": 13.239
+    },
+    "ingest": {
+      "median": 31.589,
+      "p95": 41.734
+    },
+    "read": {
+      "median": 0.731,
+      "p95": 1.213
+    },
+    "memory": {
+      "median": 2.362,
+      "p95": 3.302
+    }
+  }
+}

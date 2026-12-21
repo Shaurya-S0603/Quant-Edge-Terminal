@@ -1,6 +1,7 @@
 """Offline benchmark of the Strategy Lab history response, including data checks."""
 
 from argparse import ArgumentParser
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import platform
@@ -36,16 +37,19 @@ def benchmark(directory: Path, repetitions: int) -> dict:
         calendar(asset.market)
     samples = {key: [] for key in ("rebuild", "ingest", "read", "memory")}
     metadata = {}
+    sweeps = {1: [], 8: []}
+    storage = 0
 
     def source(asset, start, end, cache):
         return frames[asset.ticker]
 
     with TemporaryDirectory() as tmp, patch("quantedge_research.history_store.fetch_provider_history", source):
         for iteration in range(repetitions + 1):
+            store = HistoryStore(Path(tmp) / str(iteration))
+            expected = {}
             for asset in assets:
                 symbol = asset.ticker
                 frame = frames[symbol]
-                store = HistoryStore(Path(tmp) / str(iteration))
                 start = perf_counter_ns()
                 original = rebuild(symbol, frame)
                 rebuilt = perf_counter_ns()
@@ -60,13 +64,32 @@ def benchmark(directory: Path, repetitions: int) -> dict:
                 result = json.loads(loaded.response)
                 if loaded != saved or any(result[key] != value for key, value in baseline.items()):
                     raise AssertionError(f"Response mismatch for {symbol}")
+                expected[symbol] = saved.response
                 metadata[symbol] = {"rows": len(result["rows"]), "sha256": result["csv_sha256"]}
                 if iteration:
                     samples["rebuild"].append(rebuilt - start)
                     samples["ingest"].append(ingested - rebuilt)
                     samples["read"].append(read - ingested)
                     samples["memory"].append(memory)
+            storage = (store.directory / "history.sqlite3").stat().st_size
+            for workers in sweeps:
+                with ThreadPoolExecutor(workers) as pool:
+                    started = perf_counter_ns()
+                    results = list(pool.map(store.get, assets))
+                    elapsed = perf_counter_ns() - started
+                for asset, result in zip(assets, results, strict=True):
+                    if result.response != expected[asset.ticker]:
+                        raise AssertionError(f"Concurrent read mismatch for {asset.ticker}")
+                if iteration:
+                    sweeps[workers].append(elapsed / 1e6)
     return {
+        "universe_size": len(assets),
+        "bars": sum(entry["rows"] for entry in metadata.values()),
+        "database_bytes": storage,
+        "full_read_ms_by_threads": {
+            str(workers): {"median": round(median(values), 3), "p95": round(float(np.percentile(values, 95)), 3)}
+            for workers, values in sweeps.items()
+        },
         "python": platform.python_version(), "platform": platform.system(), "machine": platform.machine(),
         "repetitions": repetitions, "inputs": metadata,
         "milliseconds": {key: {"median": round(median(values) / 1e6, 3),

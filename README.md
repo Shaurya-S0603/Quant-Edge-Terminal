@@ -42,7 +42,7 @@ To export ticker CSVs into the ignored `.data/exports/` directory, run the same 
 
 The local API and CSV exporter reuse checksum-verified history across restarts. They validate exchange sessions and report missing dates, zero volume and reviewed price corrections. Use `export --refresh AAPL` to update a pinned snapshot.
 
-On four US and NSE histories totaling 7,982 bars, the median verified read took 0.735 ms per symbol. The previous in-memory response took 2.291 ms to serialize. The [benchmark and reliability guide](research/history-engine.md) covers initial write costs, test conditions, input fingerprints and reproduction.
+The [50-symbol benchmark](research/history-engine.md#expanded-benchmark-and-independent-price-checks) covered 99,775 bars. An eight-worker read of the full universe took 38.3 ms at the median on a warm local database. The [NSE audit](research/nse-reconciliation.json) records 54 exchange comparisons, eight unresolved price-scale discrepancies, and a decision-time replay of the 2019 Nifty BeES split.
 
 ## Research design
 

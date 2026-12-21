@@ -32,3 +32,53 @@ python -m pytest research/tests/test_history_store.py
 ```
 
 This store handles exploratory local Yahoo history. The browser CSV importer and the sealed evaluation registry have separate data paths. The registry's holdout authorization and single-use checks apply only to sealed evaluation.
+
+## Expanded benchmark and independent price checks
+
+The [50-symbol run](universe-benchmark.json) covers 25 US and 25 NSE instruments, including two ETFs, with 99,775 daily bars from November 2016 through October 2024. Input hashes, symbol lists, platform and sample counts are in the JSON. Twenty measured passes followed one warm-up. Each pass compared every output row with the earlier processing path and checked each concurrent response against the bytes written at ingestion. All comparisons passed. The resulting database occupied 18,300,928 bytes.
+
+| Operation | Median ms | p95 ms |
+| --- | ---: | ---: |
+| Initial local ingestion per instrument | 31.589 | 41.734 |
+| Verified read per instrument | 0.731 | 1.213 |
+| Previous cached response serialization per instrument | 2.362 | 3.302 |
+| Full 50-symbol read with one worker | 59.658 | 88.815 |
+| Full 50-symbol read with eight workers | 38.269 | 54.197 |
+
+Full reads use one shared store, new connections and a thread pool per sweep. The single-worker sweep precedes the eight-worker sweep every time. Both follow ingestion with warm filesystem caches. Scheduling and lock contention contribute to these timings. The sample is a systems workload, with no claim of representative portfolio performance or production throughput.
+
+### Exchange reconciliation
+
+The [independent audit](nse-reconciliation.json) records NSE archive URLs, SHA-256 digests and per-symbol outcomes. It compares Yahoo Open, High, Low and Close with official NSE EQ prices across all 25 NSE symbols on October 30 and 31, 2024, plus Nifty BeES on December 18, 19, 20 and 23, 2019. The pre-split December 18 exchange quote is divided by ten solely for comparison with Yahoo's split-adjusted series.
+
+- 44 of 54 instrument-days matched across all four fields within INR 0.01.
+- Ten differed in level but matched within two basis points after division by each source's close. This flags a possible unit difference without assuming a cause.
+- The two December 19–20 Nifty BeES discrepancies matched after the previously documented tenfold correction. The eight remaining observations cover BAJFINANCE, HDFCBANK, ITC and WIPRO on both October dates. Their original values remain flagged pending independent evidence of the correct basis.
+
+This is a targeted NSE price audit. US records, volume, full-history accuracy and dividend completeness require separate evidence. Reconciliation leaves the source files intact.
+
+### Decision-time corporate actions
+
+[`as_of_returns`](../src/quantedge_research/point_in_time.py) builds one historical vintage per decision from raw closes and sourced event revisions. It selects only available closes and the latest known revision for each instrument and event ID. It applies split ratios and post-split cash dividends on the ex-date, supports cancellations, and rejects conflicting versions or an effective action on a missing interior session. A later correction may change a later vintage. Preserve each decision's own output for historical signals. Dividend recognition here measures total return. Cash settlement and reinvestment on payment dates require a separate ledger.
+
+The four-session exchange replay uses the [NSE notice of December 11, 2019](https://nsearchives.nseindia.com/content/circulars/CML42873.pdf). The notice gives no intraday time, so the run assumes availability December 12 at 00:00 UTC. Each close becomes available 30 minutes after the modeled session close. The 10-for-1 split enters on December 19, producing a +0.732% economic return that day. This demonstration uses a curated event. Missing events cannot be inferred from prices. Interactive Yahoo replays continue to use vendor-adjusted history.
+
+### Repeat the larger run
+
+From the repository root with the locked environment active and PYTHONPATH set to src, run this Python snippet to export the recorded universe. Use an empty directory and compare the resulting fingerprints with the published inputs.
+
+```python
+import json
+from pathlib import Path
+from quantedge_research.lab import export_csv
+
+inputs = json.loads(Path("research/universe-benchmark.json").read_text())["inputs"]
+export_csv(list(inputs), Path(".data/scale"))
+```
+
+Save the six original NSE ZIP files listed in the audit under `.data/nse/` using the linked filenames. Run the following commands.
+
+```bash
+python -m quantedge_research.benchmark .data/scale --repetitions 20
+python -m quantedge_research.reconcile .data/scale .data/nse
+```
