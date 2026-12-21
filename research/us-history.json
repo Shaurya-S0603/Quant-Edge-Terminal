@@ -1,0 +1,913 @@
+{
+  "start": "2016-11-01",
+  "end": "2024-10-31",
+  "nasdaq_start": "2017-12-18",
+  "sessions": 2013,
+  "symbols": 25,
+  "counts": {
+    "ft": {
+      "expected": 50325,
+      "available": 50325,
+      "compared": 49064,
+      "price_fields_matched": 195552,
+      "ohlc_matched": 48398,
+      "volume_rounding_consistent": 40028,
+      "ohlcv_matched": 400,
+      "volume_exact": 406,
+      "volume_exception": 8630,
+      "basis_unresolved": 1261
+    },
+    "nasdaq": {
+      "expected": 50325,
+      "available": 43225,
+      "missing": 7100,
+      "compared": 42243,
+      "price_fields_matched": 168553,
+      "ohlc_matched": 41832,
+      "volume_exception": 14809,
+      "ohlcv_matched": 2466,
+      "volume_rounding_consistent": 24943,
+      "volume_exact": 2491,
+      "invalid_range": 5,
+      "basis_unresolved": 977
+    }
+  },
+  "three_way": {
+    "volume": {
+      "all_differ": 22471,
+      "yahoo_ft_only": 66,
+      "yahoo_nasdaq_only": 2216,
+      "ft_nasdaq_only": 17215,
+      "all": 275
+    },
+    "price_fields": {
+      "all": 168467,
+      "ft_nasdaq_only": 386,
+      "yahoo_nasdaq_only": 86,
+      "yahoo_ft_only": 31,
+      "all_differ": 2
+    }
+  },
+  "consolidated_tape_verified": 0,
+  "modeling_status": "blocked",
+  "differences_sha256": "a61f00cb9484d0e439d2ed780887aa091714c4ce35194d49395c2c3ad33e12df",
+  "inputs": {
+    "AAPL": {
+      "yahoo_sha256": "310c77f3c4360aa9570951dc0b7ee72d53a2f93ee4223457b20105e272396160",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=36276",
+        "sha256": "09afa491ef5551bbbb97744a605eeacaca9eeca7cdb27e8057feff325643fe65",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8006,
+          "ohlc_matched": 1967,
+          "volume_rounding_consistent": 1800,
+          "ohlcv_matched": 23,
+          "volume_exact": 24,
+          "volume_exception": 189
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "bb1cdd25c8775b1c9b61e5909a191d54675808f1b2f89a8d0448e08f1505873a",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6879,
+          "ohlc_matched": 1692,
+          "volume_exception": 514,
+          "ohlcv_matched": 293,
+          "volume_rounding_consistent": 917,
+          "volume_exact": 298
+        }
+      }
+    },
+    "AMD": {
+      "yahoo_sha256": "03759a8e271f23dd131fdb0eb58afd75857f589c0a7fb30778a3ea31e81db9f5",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=44307",
+        "sha256": "44ba789473fdf5d258876d68a7cf88b8c2fb61c644042958789a9472b8ae4285",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8032,
+          "ohlc_matched": 1993,
+          "volume_rounding_consistent": 1817,
+          "ohlcv_matched": 15,
+          "volume_exception": 181,
+          "volume_exact": 15
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/AMD/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "e6f5063f300eb3aeeb041ea73a21316969dc9af0fd29a13391994250fc8c1223",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6896,
+          "ohlc_matched": 1709,
+          "volume_exception": 511,
+          "ohlcv_matched": 253,
+          "volume_rounding_consistent": 962,
+          "volume_exact": 256
+        }
+      }
+    },
+    "AMZN": {
+      "yahoo_sha256": "352cd42cdf60e8f7651180288f243e1993560985b794364f1037c627f33d56ba",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=45294",
+        "sha256": "459902d44e421d04094d749b64d4fc1150276d79ea7bd5ae1a31e9d1015f5b90",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8023,
+          "ohlc_matched": 1984,
+          "volume_rounding_consistent": 1793,
+          "ohlcv_matched": 14,
+          "volume_exception": 206,
+          "volume_exact": 14
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/AMZN/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "8a7815a11ab5d5227fed6ebf1d23ffe18447e217d35ac4febd88d8725ff240e3",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6898,
+          "ohlc_matched": 1711,
+          "volume_exception": 532,
+          "ohlcv_matched": 83,
+          "volume_rounding_consistent": 1113,
+          "volume_exact": 84
+        }
+      }
+    },
+    "COST": {
+      "yahoo_sha256": "2bb30a6c8033c0894e1572bcb49f51ddf08964b6c8641735fda7ee878f4b7d28",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=79756",
+        "sha256": "52a3bc6ea0a9c0287d47d745009ca10374b60c76f6dff8898c07dd2bced6494b",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8041,
+          "ohlc_matched": 2002,
+          "volume_rounding_consistent": 1549,
+          "ohlcv_matched": 13,
+          "volume_exception": 451,
+          "volume_exact": 13
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/COST/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "1ddb0040447ea24646b82ffa866463d87495be58a4b638f055e1e64cbb080fdd",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6904,
+          "ohlc_matched": 1717,
+          "volume_rounding_consistent": 1072,
+          "ohlcv_matched": 8,
+          "volume_exception": 649,
+          "volume_exact": 8
+        }
+      }
+    },
+    "CSCO": {
+      "yahoo_sha256": "a2991dd935b1be2aab2df06e309b2b8275fc2f6a20b5bb9cb96ee13368e119ff",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=1607179",
+        "sha256": "e0978a093989735a288dfe58a9e63d4e0ab6d32e303040c249d86162d31b8323",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8041,
+          "ohlc_matched": 2002,
+          "volume_rounding_consistent": 1713,
+          "ohlcv_matched": 15,
+          "volume_exception": 285,
+          "volume_exact": 15
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/CSCO/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "eb661bc1f4dc5cce52543986baa3c6d2ae094ffceeab77df66257a2279fc38b9",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6908,
+          "ohlc_matched": 1721,
+          "volume_exception": 595,
+          "ohlcv_matched": 119,
+          "volume_rounding_consistent": 1015,
+          "volume_exact": 119
+        }
+      }
+    },
+    "CVX": {
+      "yahoo_sha256": "da95bad54e46920e8c8e171b2bbfab91a01abc8b972b7f81f1106b6ed61bfee4",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=84090",
+        "sha256": "6bd3d1a7aa4f8aa8dfe2eba62c94a6010c45fa4da7be6fcd8dc1c7f960c29ca8",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8025,
+          "ohlc_matched": 1988,
+          "volume_rounding_consistent": 1687,
+          "ohlcv_matched": 19,
+          "volume_exception": 307,
+          "volume_exact": 19
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/CVX/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "9b842f1f2190c3a1546caec45a1c6bf3d86c0d380c03c1df7a4f73542f262c60",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1728,
+          "price_fields_matched": 6897,
+          "ohlc_matched": 1713,
+          "volume_rounding_consistent": 1132,
+          "ohlcv_matched": 39,
+          "volume_exception": 557,
+          "volume_exact": 39,
+          "invalid_range": 1
+        }
+      }
+    },
+    "DIS": {
+      "yahoo_sha256": "42d0df65da4a9f0be1980df1e30b85e9d182c63c881b95e1280f3c5aff684501",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=89999",
+        "sha256": "83958444260d840ee6d2a457409fda57c263a5dbfd3c3f5900a789d2cef40b4b",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8030,
+          "ohlc_matched": 1994,
+          "volume_rounding_consistent": 1742,
+          "ohlcv_matched": 25,
+          "volume_exact": 25,
+          "volume_exception": 246
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/DIS/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "dc28fbed6a39b06a66aaa5373df1b62699ced60585d0601d8baa37c6d9e40da6",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6905,
+          "ohlc_matched": 1718,
+          "volume_exception": 524,
+          "ohlcv_matched": 62,
+          "volume_rounding_consistent": 1142,
+          "volume_exact": 63
+        }
+      }
+    },
+    "DUK": {
+      "yahoo_sha256": "0edbef5a744745d2693ff2848f7d92e2a6c71c1e9244fdf782a7001142ac04ad",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=93645",
+        "sha256": "099d042118997a3ab382feaee9252caf4bb55861134b2f7b160c89a5825bb01b",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8042,
+          "ohlc_matched": 2006,
+          "volume_exception": 607,
+          "ohlcv_matched": 27,
+          "volume_rounding_consistent": 1378,
+          "volume_exact": 28
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/DUK/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "da92777bfca584e56289eeaa5d1d4933832d2035a6854d4776d3520e53e8f7cf",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6915,
+          "ohlc_matched": 1728,
+          "volume_rounding_consistent": 987,
+          "ohlcv_matched": 20,
+          "volume_exception": 722,
+          "volume_exact": 20
+        }
+      }
+    },
+    "HD": {
+      "yahoo_sha256": "be5a1ffcc470c4787e8b61edd01e39c3f0c07f7eb24879003baacded90883e1e",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=145043",
+        "sha256": "f355c13783df75835b0d5dacc988ad654b15edf40ff9e534b7bf94d219ffa608",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8021,
+          "ohlc_matched": 1984,
+          "volume_rounding_consistent": 1532,
+          "ohlcv_matched": 16,
+          "volume_exception": 465,
+          "volume_exact": 16
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/HD/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "f4068c6d54dad6d177a41ffb4928357a09f0df47f47c5b1dc5a910ed4ef67340",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6896,
+          "ohlc_matched": 1710,
+          "volume_exception": 715,
+          "ohlcv_matched": 15,
+          "volume_rounding_consistent": 999,
+          "volume_exact": 15
+        }
+      }
+    },
+    "IBM": {
+      "yahoo_sha256": "47bcc6db54be16a92fe3518733ef65f28bffc41b4be01fec69d19c10911db584",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=151846",
+        "sha256": "4ed78e10eff12b3cf02cabc9d19a216427854600b14745fd7675b5eb890a0ba8",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "basis_unresolved": 1261,
+          "compared": 752,
+          "price_fields_matched": 2997,
+          "ohlc_matched": 741,
+          "volume_rounding_consistent": 596,
+          "ohlcv_matched": 6,
+          "volume_exception": 150,
+          "volume_exact": 6
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/IBM/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "3f08b9b2b9c772f2d94db75bd249d6424d0ffef9fd5cc75d78b5ae13842940ed",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "basis_unresolved": 977,
+          "compared": 752,
+          "price_fields_matched": 2998,
+          "ohlc_matched": 742,
+          "volume_rounding_consistent": 596,
+          "ohlcv_matched": 7,
+          "volume_exception": 149,
+          "volume_exact": 7
+        }
+      }
+    },
+    "INTC": {
+      "yahoo_sha256": "a4869e2e1b272e253a51b6de449dec1a9319a22bbefb0910c469d246fab84ed1",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=167459",
+        "sha256": "c9f8fbcf7b3b47afac8607db308ae86a1a6a9b231ba43e32e560d54ebce2af03",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8034,
+          "ohlc_matched": 1995,
+          "volume_rounding_consistent": 1785,
+          "ohlcv_matched": 18,
+          "volume_exception": 209,
+          "volume_exact": 19
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/INTC/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "928c97ed7e850bbd657f5d8558796ddb345a0d810d420f866100f393330326ef",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6902,
+          "ohlc_matched": 1715,
+          "volume_exception": 529,
+          "ohlcv_matched": 128,
+          "volume_exact": 132,
+          "volume_rounding_consistent": 1068
+        }
+      }
+    },
+    "JNJ": {
+      "yahoo_sha256": "fdab6f6d627f12575df8c475e59a5d5e068db192341624f07f1fd9b5109465ce",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=174239",
+        "sha256": "405b78071a8f7c5eef4fa1a18d7edb6493274ee46cdbafefa42e6f68ea6b6156",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8011,
+          "ohlc_matched": 1975,
+          "volume_rounding_consistent": 1551,
+          "ohlcv_matched": 10,
+          "volume_exception": 452,
+          "volume_exact": 10
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/JNJ/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "888974d5f3f4d24b3c251864b6ddc9cce4205c6272213fd5596b62ae493dc08b",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1728,
+          "price_fields_matched": 6882,
+          "ohlc_matched": 1702,
+          "volume_exception": 675,
+          "ohlcv_matched": 24,
+          "volume_rounding_consistent": 1027,
+          "volume_exact": 26,
+          "invalid_range": 1
+        }
+      }
+    },
+    "JPM": {
+      "yahoo_sha256": "d59a3c34afb00776a920e71605f28259d6d7de687b0a9f082df77371bf45129d",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=174614",
+        "sha256": "9c42e64a7dc88bfd7aa92d3a7936e81347f4618880cf398438365622dee210d4",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8025,
+          "ohlc_matched": 1990,
+          "volume_rounding_consistent": 1735,
+          "ohlcv_matched": 15,
+          "volume_exact": 16,
+          "volume_exception": 262
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/JPM/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "20d2dbc3034fbc8df1b6cba2a27601f0aa9ecf6d244ca364a735f6e7c6c1d3db",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1728,
+          "price_fields_matched": 6900,
+          "ohlc_matched": 1716,
+          "volume_exception": 574,
+          "ohlcv_matched": 73,
+          "volume_rounding_consistent": 1079,
+          "volume_exact": 75,
+          "invalid_range": 1
+        }
+      }
+    },
+    "KO": {
+      "yahoo_sha256": "1296f861e7c5f418e1258fc3df36f6a8965da4a91c80f7af683b9067ad0c337a",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=178782",
+        "sha256": "026e12dde1a5a45840090ea210fdbd4a5d9855311963b59c1b2f0bffd49c3790",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8031,
+          "ohlc_matched": 1994,
+          "volume_rounding_consistent": 1672,
+          "ohlcv_matched": 19,
+          "volume_exception": 322,
+          "volume_exact": 19
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/KO/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "1d6ea3a37a2059f0e665b426ae15c68ed9f1789d0976f3585cbb448a7b3c3880",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6906,
+          "ohlc_matched": 1719,
+          "volume_rounding_consistent": 1051,
+          "ohlcv_matched": 94,
+          "volume_exception": 584,
+          "volume_exact": 94
+        }
+      }
+    },
+    "MSFT": {
+      "yahoo_sha256": "658d1f0fdbf6afe20489ca61424d568069fdfcf218b47545cd9a824a22937ffd",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=205778",
+        "sha256": "e06cb2e5b99d52f1d86c49adeb3f22c5d5a47b2502e2d9278e39d8070640188c",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8025,
+          "ohlc_matched": 1986,
+          "volume_rounding_consistent": 1792,
+          "ohlcv_matched": 22,
+          "volume_exact": 22,
+          "volume_exception": 199
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/MSFT/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "ca1764ed47d55005e48888219e335f9727fc6b31b0b0eca19ca9258ab1ff423e",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6899,
+          "ohlc_matched": 1712,
+          "volume_exception": 525,
+          "ohlcv_matched": 125,
+          "volume_rounding_consistent": 1078,
+          "volume_exact": 126
+        }
+      }
+    },
+    "NVDA": {
+      "yahoo_sha256": "b5c9053f9dd9d20afcfbef8dcb6c388e4d47c3a167636d0f48e0e8c72a72addb",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=218647",
+        "sha256": "d10e40deff24f27292291c8204c88b24f5d3be643e072695a4c07a894768715e",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8021,
+          "ohlc_matched": 1982,
+          "volume_rounding_consistent": 1806,
+          "ohlcv_matched": 16,
+          "volume_exact": 16,
+          "volume_exception": 191
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/NVDA/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "e137dbe53ae016a6cf9bb0f39e6d749e3639f1dce9f8cc9b9ad35fdbe59a3be2",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6896,
+          "ohlc_matched": 1709,
+          "volume_exception": 518,
+          "ohlcv_matched": 189,
+          "volume_rounding_consistent": 1022,
+          "volume_exact": 189
+        }
+      }
+    },
+    "ORCL": {
+      "yahoo_sha256": "840f03cf478dfaa89ceee1fefd2a6f14e202e4dc80a2c5fff2cd2d014499ef6f",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=222854",
+        "sha256": "9ba926440098b943e13d37810b287892d2fa787962d64d8e739e4535e82f246e",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8014,
+          "ohlc_matched": 1978,
+          "volume_rounding_consistent": 1585,
+          "ohlcv_matched": 16,
+          "volume_exception": 412,
+          "volume_exact": 16
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/ORCL/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "5396cb5c8fc55395f2eb33e74e288f2390dc8d695db324337ae830d8ffc7a132",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6891,
+          "ohlc_matched": 1704,
+          "volume_exception": 629,
+          "ohlcv_matched": 51,
+          "volume_rounding_consistent": 1048,
+          "volume_exact": 52
+        }
+      }
+    },
+    "PEP": {
+      "yahoo_sha256": "e6b3193027b6064631af8bb575a0331b6f45659be858aad125ba45e739ceed30",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=227524",
+        "sha256": "6b4b33bcd4c77eea87adde0121d44776a4b4c174fac2744f2e5e25213d99917d",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8025,
+          "ohlc_matched": 1988,
+          "volume_rounding_consistent": 1426,
+          "ohlcv_matched": 14,
+          "volume_exception": 573,
+          "volume_exact": 14
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/PEP/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "19b3a392cda1050b4d3612795e51327a638a22c1c751c99c39a2dd10e887f687",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6896,
+          "ohlc_matched": 1709,
+          "volume_rounding_consistent": 901,
+          "ohlcv_matched": 13,
+          "volume_exception": 815,
+          "volume_exact": 13
+        }
+      }
+    },
+    "PG": {
+      "yahoo_sha256": "b2b62601cbe6eb9aa2fe5205bdf8f0e2dcc04de8bfc8a6ea779a98786eaf14c3",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=228324",
+        "sha256": "9316cf52a145bc67dc36a7d67f32784faefcc219a610e7173346a98890221949",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8014,
+          "ohlc_matched": 1978,
+          "volume_rounding_consistent": 1407,
+          "ohlcv_matched": 14,
+          "volume_exception": 591,
+          "volume_exact": 15
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/PG/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "0ca85cf19e086e1ab9f3a122377de1e0fc3828b86fe1efed6f36af33907a2061",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6889,
+          "ohlc_matched": 1703,
+          "volume_exception": 827,
+          "ohlcv_matched": 17,
+          "volume_rounding_consistent": 885,
+          "volume_exact": 17
+        }
+      }
+    },
+    "SPY": {
+      "yahoo_sha256": "e472702093a64ebd78b725d3709512b763f8604ad4831b9763340d389b436f3f",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=258981",
+        "sha256": "07845c3df4f4dc48dec7879baae21496c1bd3161a3dfccdf5a22d1b4319a9e6f",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8003,
+          "ohlc_matched": 1967,
+          "volume_rounding_consistent": 1803,
+          "ohlcv_matched": 24,
+          "volume_exact": 24,
+          "volume_exception": 186
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/SPY/historical?assetclass=etf&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "21fd5c835b1c791b30d3bc26d27e7db6351c6bcab2cf87ee9e00063039a80305",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6896,
+          "ohlc_matched": 1709,
+          "volume_exception": 512,
+          "ohlcv_matched": 355,
+          "volume_rounding_consistent": 858,
+          "volume_exact": 359
+        }
+      }
+    },
+    "TSLA": {
+      "yahoo_sha256": "85f1a82092b6c8aa1bf183fc8bb8a270946c8d5f2554456205e3008b3e15048a",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=24812378",
+        "sha256": "57d2a24218a9a85edf8067d363ae6055a87af4974ecb929fed3f52e498541722",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8027,
+          "ohlc_matched": 1990,
+          "volume_rounding_consistent": 1606,
+          "ohlcv_matched": 5,
+          "volume_exception": 402,
+          "volume_exact": 5
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/TSLA/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "0f05fbf5017b9cd2e70b6d9f407d9c85b959936a58b5a7eba305587b19fa5ff6",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6906,
+          "ohlc_matched": 1721,
+          "volume_exception": 566,
+          "ohlcv_matched": 326,
+          "volume_rounding_consistent": 837,
+          "volume_exact": 326
+        }
+      }
+    },
+    "V": {
+      "yahoo_sha256": "7fb1aaba3a7855946ba66c0d7aaf660b2a528ce20e407a5c5d5e06f7d6a72f75",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=10808544",
+        "sha256": "2763ac161a61d11c976f0910143b27aaca3fc56a13846523b4e8372cc3bc9662",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8038,
+          "ohlc_matched": 1999,
+          "volume_rounding_consistent": 1594,
+          "ohlcv_matched": 14,
+          "volume_exception": 405,
+          "volume_exact": 14
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/V/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "3af832302c1f2c3e33c353e8caf70d85ac04bd42e2f7e989f199240c0ff6fa92",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6903,
+          "ohlc_matched": 1716,
+          "volume_exception": 655,
+          "ohlcv_matched": 35,
+          "volume_rounding_consistent": 1039,
+          "volume_exact": 35
+        }
+      }
+    },
+    "WM": {
+      "yahoo_sha256": "4fc01731bce94e09ee2a687a225aee7d44fa6f96d95f58e18206cd9210e2aaa6",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=286492",
+        "sha256": "79691508ec51008eba1dde085a3652effa6fae3813065573d5c034ff6b1e7d4d",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8025,
+          "ohlc_matched": 1987,
+          "volume_exception": 625,
+          "ohlcv_matched": 9,
+          "volume_rounding_consistent": 1379,
+          "volume_exact": 9
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/WM/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "fcc4f53ed3df5ea9989685554876c9b8533690d0594239ae5ba17244c9185df1",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1729,
+          "price_fields_matched": 6902,
+          "ohlc_matched": 1715,
+          "volume_rounding_consistent": 952,
+          "ohlcv_matched": 8,
+          "volume_exception": 769,
+          "volume_exact": 8
+        }
+      }
+    },
+    "WMT": {
+      "yahoo_sha256": "db1ba36d5f5ea2f4cd5546745bc4fbba7d56d8254df5e1fe250a06ae9f58f373",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=286571",
+        "sha256": "b3c4752f93fb9463380765bb6286d2e9d43e408d1ff71a76c7ba11b0cfafea0b",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 7979,
+          "ohlc_matched": 1942,
+          "volume_rounding_consistent": 1547,
+          "ohlcv_matched": 13,
+          "volume_exception": 453,
+          "volume_exact": 13
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/WMT/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "513e10b880c052e72c75bb54aae4c900eb66590855c8bddb3c4a74ac131cb11e",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1728,
+          "price_fields_matched": 6891,
+          "ohlc_matched": 1707,
+          "volume_exception": 618,
+          "ohlcv_matched": 22,
+          "volume_rounding_consistent": 1088,
+          "volume_exact": 22,
+          "invalid_range": 1
+        }
+      }
+    },
+    "XOM": {
+      "yahoo_sha256": "771dbe1b05771e700b6f264961bd444392e8c0af030b46e014a9e2703b46af80",
+      "ft": {
+        "url": "https://markets.ft.com/data/equities/ajax/get-historical-prices?startDate=2016%2F11%2F01&endDate=2024%2F10%2F31&symbol=290043",
+        "sha256": "6b85459398e83b4678079e6db26c75497a0ffe2a822f60dc0f9c6e4b00471655",
+        "counts": {
+          "expected": 2013,
+          "available": 2013,
+          "compared": 2013,
+          "price_fields_matched": 8022,
+          "ohlc_matched": 1986,
+          "volume_rounding_consistent": 1733,
+          "ohlcv_matched": 18,
+          "volume_exception": 261,
+          "volume_exact": 19
+        }
+      },
+      "nasdaq": {
+        "url": "https://api.nasdaq.com/api/quote/XOM/historical?assetclass=stocks&fromdate=2016-11-01&todate=2024-10-31&limit=3000",
+        "sha256": "18ac54c68441a41abb8e238e75e68e0caa1f37ab667f792aac7bdd441bcc7fd3",
+        "counts": {
+          "expected": 2013,
+          "available": 1729,
+          "missing": 284,
+          "compared": 1728,
+          "price_fields_matched": 6898,
+          "ohlc_matched": 1714,
+          "volume_exception": 545,
+          "ohlcv_matched": 107,
+          "volume_rounding_consistent": 1075,
+          "volume_exact": 108,
+          "invalid_range": 1
+        }
+      }
+    }
+  }
+}

@@ -32,14 +32,14 @@ def source_url(issue: str) -> str:
             f"startDate={DATES[0]:%Y%%2F%m%%2F%d}&endDate={DATES[1]:%Y%%2F%m%%2F%d}&symbol={issue}")
 
 
-def read_reference(payload: bytes) -> dict[date, dict]:
+def read_reference(payload: bytes, labels: dict[str, date] = LABELS) -> dict[date, dict]:
     table = html.fromstring("<table>" + json.loads(payload)["html"] + "</table>")
     result = {}
     for tr in table.xpath("//tr"):
         cells = tr.xpath("./td")
         if len(cells) != 6:
             raise ValueError("Unexpected historical table layout.")
-        day = LABELS.get(cells[0].xpath("string(./span[1])").strip())
+        day = labels.get(cells[0].xpath("string(./span[1])").strip())
         if day is None or day in result:
             raise ValueError("Unexpected or duplicate reference date.")
         prices = [Decimal(cell.text_content().strip().replace(",", "")) for cell in cells[1:5]]
@@ -48,7 +48,7 @@ def read_reference(payload: bytes) -> dict[date, dict]:
             raise ValueError("Expected full integer share volume.")
         result[day] = dict(zip(FIELDS, prices, strict=True)) | {"Volume": int(volume.replace(",", ""))}
         validate(result[day])
-    if set(result) != set(DATES):
+    if set(result) != set(labels.values()):
         raise ValueError("Incomplete daily reference.")
     return result
 

@@ -76,6 +76,40 @@ The [US audit](us-reconciliation.json) compares all 25 US instruments on October
 
 All 50 observations fell within the published bands. The median absolute difference from the band midpoint was 3.23 basis points, the maximum was 36.39, and 34 observations were within ten basis points. The [Limit Up–Limit Down plan](https://www.luldplan.com/) allows multiple reference-price mechanisms. Band containment is a plausibility check. The daily reconciliation below tests the same observations at finer precision.
 
+### US development history
+
+The [audit and input fingerprints](us-history.json) cover November 1, 2016 through October 31, 2024. The denominator is 25 fixed US listings times 2,013 NYSE calendar sessions. This is a selected universe subject to survivorship bias. Each comparison uses the same pinned Yahoo snapshot as the two-day study. No research bars were replaced.
+
+| Yahoo comparison | FT/LSEG | Nasdaq historical site |
+|---|---:|---:|
+| Returned | 50,325 | 43,225 |
+| Missing | 0 | 7,100 |
+| Unresolved adjustment basis | 1,261 | 977 |
+| Invalid reference range | 0 | 5 |
+| Comparable | 49,064 | 42,243 |
+| All four prices agree at cents | 48,398 | 41,832 |
+| Volume exact in shares | 406 | 2,491 |
+| Volume consistent with rounding only | 40,028 | 24,943 |
+| Other volume differences | 8,630 | 14,809 |
+| Prices at cents and volume exact | 400 | 2,466 |
+
+The [Nasdaq historical endpoint](https://www.nasdaq.com/market-activity/stocks/aapl/historical) returned no sessions before December 18, 2017 in this vintage. The gap is 284 sessions per symbol. CVX, JNJ, JPM, WMT and XOM had opens outside Nasdaq's reported range on June 5, 2023. Exclude these five observations from the Nasdaq comparison. Quarantine IBM before November 4, 2021 on each available source because Yahoo's 1.046 adjustment cannot be treated as an integer share split. The two exclusion counts for IBM overlap.
+
+Apply the two-day study's nominal-cent normalization and volume diagnostics below with the cumulative product of integer splits strictly after each session. Round the Nasdaq reference to split-adjusted cents half up. This tests displayed prices only. These retrospective factors are for data comparison and must never enter decision features.
+
+On 42,243 common observations, all three sources agree on 168,467 of 168,972 price fields. All three report identical volume 275 times. FT and Nasdaq alone agree 17,215 times. All three volumes differ 22,471 times. Source overlap, adjustment methods, trade eligibility and correction cutoffs may affect these results. Agreement cannot establish trade eligibility or prove which source is correct.
+
+**Modeling remains blocked.** No consolidated trade bars have been certified. The [public NYSE sample directory](https://ftp.nyse.com/Historical%20Data%20Samples/DAILY%20TAQ/) does not supply the development-period trade archive. Completing verification requires historical CTA and UTP consolidated trades or documented equivalent official aggregates covering the full period. Establish session boundaries, qualifying sale conditions, auction treatment, cancellations and corrections, and verify IBM's price and share bases separately before accepting a canonical series.
+
+With the original private Yahoo snapshots and locked environment, run from the repository root with src on PYTHONPATH.
+
+```sh
+python -m quantedge_research.us_history .data/scale .data/full --fetch
+python -m quantedge_research.us_history .data/scale .data/full
+```
+
+The first run retrieves missing responses with curl. Use a fresh cache directory for a new vintage. Both commands compare the complete report against the committed version, including response hashes and the digest of the private differences.csv. The CSV records Yahoo minus reference and explicit exclusions for each pair. Treat this diagnostic file as unverified if the command fails. Use --candidate to inspect changed evidence without approving it. A provider can revise or retire past sessions. Offline reproduction requires the original response files.
+
 ### US daily price and volume reconciliation
 
 The [field-by-field report](us-daily-reconciliation.json) compares the original 25-symbol Yahoo snapshots on October 3 and 4, 2022 with [Financial Times historical data supplied by LSEG](https://markets.ft.com/data/equities/tearsheet/historical?s=AAPL:NSQ). The [source manifest](us-daily-sources.json) records listing codes, FT issue IDs and original response hashes. The report links the dated queries. Listing codes identify the FT instruments at retrieval time. The TAQ report identifies the historical tapes.
@@ -92,7 +126,7 @@ Use Yahoo Close for comparison. Adjusted Close includes distributions and would 
 
 Volume deltas are Yahoo minus LSEG in split-adjusted shares. Classify a nonzero difference as rounding-consistent only when Yahoo is an exact multiple of 100 times the split factor and the difference is at most half that increment. This is a diagnostic hypothesis. It does not prove Yahoo's processing method. DUK on October 3 matched exactly. For WM on October 3, Yahoo reported 1,615,000 and LSEG reported 1,615,144. [StatMuse](https://www.statmuse.com/money/ask/wm-stock-price-in-october-2022) also shows 1,615,144. Its upstream source may overlap. The reason for Yahoo's 144-share shortfall remains unknown.
 
-The private export uses LSEG whole-share volume for all 50 rows, preserves the original Yahoo volume and comparison status, and keeps Yahoo price precision. The audit fails on missing dates, duplicates or changed fingerprints. It refuses to export a partial price match. This sample is a vendor cross-check. Full-history coverage and certification against consolidated exchange prints remain open. The export is separate from strategy inputs and model training.
+The private export uses LSEG whole-share volume for all 50 rows, preserves the original Yahoo volume and comparison status, and keeps Yahoo price precision. The audit fails on missing dates, duplicates or changed fingerprints. It refuses to export a partial price match. This sample is a vendor cross-check. See the development history above for extended coverage and remaining gaps. The export is separate from strategy inputs and model training.
 
 #### Reproduce the daily audit
 
