@@ -4,7 +4,13 @@
 
 Historical strategy backtesting and quantitative equity research for US and Indian NSE markets. Built by Shaurya Singhal.
 
-[Open the private Strategy Lab](https://quantedge-strategy-lab.skippingepoch8.chatgpt.site) · [Backtest methodology](research/yahoo-development-replay.md) · [Data and holdout protocol](research/README.md)
+[Open the Strategy Lab](https://quantedge-strategy-lab.skippingepoch8.chatgpt.site) · [Backtest methodology](research/yahoo-development-replay.md) · [Data and holdout protocol](research/README.md)
+
+## Research controls
+
+[Development instructions](AGENTS.md) · [AshWrath upstream review](docs/ashwrath.md) · [Benchmark evidence](research/risk-benchmark.json)
+
+Run Colab section 3B to reproduce the chronological risk comparisons and benchmark. The website reports daily net VaR and expected shortfall and compares constrained minimum-variance weights with a 50/50 blend across six subsequent development years. The custom tester reports traded notional and reruns the ledger at an additional 15 bps per side. Neither analysis consumes the holdout.
 
 ## Test your own symbols
 

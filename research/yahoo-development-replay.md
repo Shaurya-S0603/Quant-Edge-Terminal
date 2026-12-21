@@ -2,7 +2,7 @@
 
 Made by Shaurya Singhal.
 
-The [hosted Strategy Lab](https://quantedge-strategy-lab.skippingepoch8.chatgpt.site) presents the replay and simulation controls. The Site is owner-private.
+The [hosted Strategy Lab](https://quantedge-strategy-lab.skippingepoch8.chatgpt.site) presents the replay and simulation controls. The public Site contains derived reports and a browser-local CSV tester.
 
 This historical replay covers the approved eight-year development window from 2016-11-01 inclusive to 2024-11-01 exclusive. The two-year window from 2024-11-01 through 2026-10-31 was excluded from all replay inputs and simulations. The run neither registers a research-grade raw-price snapshot nor claims the single-use holdout. The website presents development analysis.
 

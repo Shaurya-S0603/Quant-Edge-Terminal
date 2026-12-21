@@ -26,6 +26,10 @@ jobs:
         run: python -m pip install --require-hashes -r research/requirements-py312.lock
       - name: Verify Python research and registry
         run: python -m pytest
+      - name: Check Colab defaults and benchmark parity
+        run: |
+          python scripts/check_colab.py
+          PYTHONPATH=src python -m quantedge_research.risk_review --benchmark
       - name: Verify symbol replay
         run: node --test research/tests/test_symbol_replay.mjs
       - name: Check frontend modules

@@ -8,10 +8,12 @@
 
 1. Sign in to Google and open the notebook above. Choose **File → Save a copy in Drive** and open your copy. Alternatively, extract the ZIP in Windows, visit [Colab](https://colab.research.google.com/), choose **File → Upload notebook**, and select `QuantEdge.ipynb`. Upload only the notebook. It retrieves the matching public source.
 2. Choose **Runtime → Change runtime type → Python 3 → CPU**. Click **Connect**. You need internet access. You can leave VS Code closed.
-3. Review the notebook before granting permissions. Run section **1** with the play button or Shift+Enter. Wait for **Ready**. The notebook clones the repository into `/content/QuantEdge` at engine revision `1b9246f`. It installs uv and creates an isolated Python 3.12 environment with hash-checked dependencies. Editing a local ZIP does not change this pinned source.
+3. Review the notebook before granting permissions. Run section **1** with the play button or Shift+Enter. Wait for **Ready**. The notebook clones the repository into `/content/QuantEdge` at engine revision `c623e43`. It installs uv and creates an isolated Python 3.12 environment with hash-checked dependencies. Editing a local ZIP does not change this pinned source.
 4. Before running **2**, decide where to save files. Leave `SAVE_TO_DRIVE` off for a temporary demo. For persistent downloads, turn it on and approve the Drive mount for your own account. A mounted notebook can access your Drive. Use only trusted code. Keep `MyDrive/QuantEdge-Colab/private` unshared. Do not switch storage modes midway through a session.
-5. Run **2**. Expect 64 Python tests to pass. If Node 22+ is available, four browser-engine tests also run. Older Node versions skip these optional tests. No provider account is needed.
+5. Run **2**. Expect 71 Python tests to pass. If Node 22+ is available, five browser-engine tests also run. Older Node versions skip these optional tests. No provider account is needed.
 6. Run **3** to open the frozen Strategy Lab. Switch markets, inspect historical equity and drawdowns, and explore the existing bootstrap simulations. If the iframe is clipped, enable `DOWNLOAD_LAB`, rerun **3**, and open `StrategyLab.html` in Chrome or Edge. The downloaded file includes the charts, replay code and portfolio report. It needs no running server.
+
+7. Run **3B** to reproduce the US and NSE risk tables and compare 1,886 rolling-volatility windows. The JSON file under `.data/risk-*.json` includes hashes and timings. See [the research review](docs/ashwrath.md) for the formulas and limits.
 
 Every optional action defaults to off. Once you enable switches, **Run all** will repeat those actions. Prefer running just the cell you need. On reconnect, rerun **1–3** with the same storage choice. Saving the notebook alone does not save runtime files.
 
@@ -36,7 +38,7 @@ The notebook reads the pair only when an enabled SIP download runs. The download
 | 5 | `GET_TRADES` | One WM trade session on October 3, 2022 and an offline check. Change the ticker and date for another pilot |
 | 6 | `GET_PANEL` | Nine calendar-year batches covering 25 instruments and 2,013 sessions. Expect 50,325 instrument-days across the annual batches |
 | 6 | `VERIFY_ONLY` | Check a previously completed annual panel without credentials or a new provider request |
-| 8 | `SAVE_BACKUP` | Download a private ZIP of SIP pages, manifests and any derived replay JSON |
+| 8 | `SAVE_BACKUP` | Download a private ZIP of SIP pages, manifests and any derived replay and risk JSON |
 
 The program prints the first session, last session, instrument-days and record count per batch. Online and offline passes print the same counts. Do not sum them or add the one-day probe to the annual totals. A cached batch verifies existing files, so it cannot confirm newly rotated credentials. Disable `VERIFY_ONLY` before a fresh panel acquisition.
 
