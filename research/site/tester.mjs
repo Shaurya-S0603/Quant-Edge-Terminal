@@ -78,6 +78,9 @@ function showReport(result, symbols, rule) {
   byId("test-notes").textContent = (report.excluded
     ? report.excluded + " dates present for only part of the basket were excluded. " : "")
     + report.notices.join(" ");
+  byId("stress").textContent = "Execution stress at " + report.stressBps.toFixed(2)
+    + " bps per side changes net return from " + percent.format(report.net.totalReturn)
+    + " to " + percent.format(report.stressed.totalReturn) + ".";
   const table = byId("custom-metrics");
   table.replaceChildren();
   for (const [label, row] of [
@@ -90,7 +93,7 @@ function showReport(result, symbols, rule) {
     if (row === report.net) tr.className = "primary";
     tr.append(heading);
     for (const value of [percent.format(row.totalReturn), row.cagr === null ? "—" : percent.format(row.cagr),
-      percent.format(row.maxDrawdown), row.fills.toLocaleString("en-US")]) {
+      percent.format(row.maxDrawdown), row.fills.toLocaleString("en-US"), row.turnover.toFixed(2) + "×", row.cost.toFixed(2)]) {
       const td = document.createElement("td");
       td.textContent = value;
       tr.append(td);

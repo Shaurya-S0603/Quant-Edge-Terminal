@@ -52,3 +52,14 @@ test("moving-average decisions use completed closes and omit unshared dates", ()
   // The ledgers buy both names one session after the signal.
   assert.equal(result.net.fills, 2);
 });
+
+test("stress reruns the cash-constrained fill and accounts for turnover", () => {
+  const rows = [price(start, 100, 100), price("2020-01-03", 125, 125), price(end, 125, 125)];
+  const out = runReplay(["WM"], { WM: rows }, { start, end, rule: hold, costsBps: 15 });
+  assert.equal(out.stressBps, 30);
+  assert.ok(out.stressed.totalReturn < out.net.totalReturn);
+  assert.ok(out.net.turnover < out.gross.turnover);
+  assert.ok(Math.abs(out.net.cost - out.net.turnover * 100 * .0015) < 1e-10);
+  assert.ok(Math.abs(out.stressed.equity[1] - 100 / 1.003) < 1e-10);
+  assert.equal(out.stressed.equity[0], 100);
+});

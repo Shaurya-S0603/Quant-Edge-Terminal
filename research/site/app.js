@@ -195,6 +195,24 @@ function renderSimulation() {
 
 function renderMarket() {
   const portfolio = data.markets[market];
+  const risk = portfolio.risk;
+  byId("risk").hidden = !risk;
+  if (risk) {
+    const fmt = new Intl.NumberFormat("en-US", {style: "percent", maximumFractionDigits: 2});
+    byId("tail").textContent = "VaR " + fmt.format(risk.var95) + "  ·  ES " + fmt.format(risk.es95);
+    const body = byId("risk-body");
+    body.replaceChildren();
+    for (const fold of risk.folds) {
+      const row = document.createElement("tr");
+      for (const value of [fold.fit_end, fold.end, fmt.format(fold.weight), fmt.format(1 - fold.weight),
+        fmt.format(fold.volatility), fmt.format(fold.equal_volatility)]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      body.append(row);
+    }
+  }
   const coverage = portfolio.coverage;
   const metrics = portfolio.metrics;
   const net = metrics.net;

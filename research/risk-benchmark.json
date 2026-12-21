@@ -1,0 +1,20 @@
+{
+  "samples": 11,
+  "windows": 1886,
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "input_sha256": "a620226711a3d9d10f53b19de95176ab3ff081ffa68caa7b7803c74d3c17a5cb",
+  "timings": {
+    "reference": {
+      "median_ms": 17.306196,
+      "p95_ms": 20.765856,
+      "peak_traced_bytes": 76576
+    },
+    "rolling": {
+      "median_ms": 0.447135,
+      "p95_ms": 0.629012,
+      "peak_traced_bytes": 1098869
+    }
+  }
+}

@@ -132,6 +132,7 @@ function simulate(days, assets, closes, first, rule, costRate) {
   let pending;
   const equity = [];
   let month;
+  let traded = 0;
   let cost = 0;
   let fills = 0;
   for (let i = first; i < days.length; i++) {
@@ -148,6 +149,7 @@ function simulate(days, assets, closes, first, rule, costRate) {
         const charges = Math.abs(notional) * costRate;
         positions[j] += filled;
         cash -= notional + charges;
+        traded += Math.abs(notional);
         cost += charges;
         fills++;
       });
@@ -173,7 +175,7 @@ function simulate(days, assets, closes, first, rule, costRate) {
   });
   const years = (Date.parse(days.at(-1)) - Date.parse(days[first])) / (365.2425 * 86400000);
   return {
-    equity, drawdown, cost, fills, totalReturn: equity.at(-1) / 100 - 1,
+    equity, drawdown, cost, fills, turnover: traded / 100, totalReturn: equity.at(-1) / 100 - 1,
     cagr: years >= 1 ? (equity.at(-1) / 100) ** (1 / years) - 1 : null,
     maxDrawdown: Math.min(...drawdown),
   };
@@ -208,6 +210,8 @@ export function runReplay(symbols, histories, { start, end, rule, costsBps }) {
       - dates.filter((day) => start <= day).length,
     notices,
     net: simulate(dates, assets, closes, first, rule, costsBps / 10000),
+    stressBps: costsBps + 15,
+    stressed: simulate(dates, assets, closes, first, rule, (costsBps + 15) / 10000),
     gross: simulate(dates, assets, closes, first, rule, 0),
     benchmark: simulate(dates, assets, closes, first, { id: "hold" }, costsBps / 10000),
   };

@@ -255,6 +255,9 @@ def site_payload(report: dict) -> dict:
         ]
         visible["split_basis_corrections"] = report["split_basis_corrections"].get(results["benchmark"], [])
         markets[market] = visible
+    from .risk_review import review
+    for panel in markets.values():
+        panel["risk"] = review(panel["equity"])
     return {"markets": markets}
 
 
